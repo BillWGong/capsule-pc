@@ -1,0 +1,64 @@
+name: Compatibility report
+description: Submit a real device test record (do not guess)
+title: "[compat] "
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only submit records from a real boot attempt. Reports without a log will be closed.
+        Never upload proprietary Windows images.
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+    validations:
+      required: true
+  - type: input
+    id: soc
+    attributes:
+      label: SoC
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version / ROM
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: RAM
+    validations:
+      required: true
+  - type: input
+    id: guest
+    attributes:
+      label: Guest system and version
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine build (source commit / SHA-256)
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result
+      options:
+        - Booted to desktop
+        - Booted to installer
+        - Kernel/BIOS started, no GUI
+        - Failed before BIOS
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Attach or paste the real log; state timings and known issues.
+    validations:
+      required: true
