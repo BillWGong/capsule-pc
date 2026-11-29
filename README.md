@@ -6,7 +6,7 @@ An independent, open-source PC emulator for Android. Reboot PC is inspired by th
 
 > **Alpha 0.1.0 status**
 >
-> This APK bundles a real QEMU 11.1.3 arm64 engine (Termux build) with SeaBIOS, VGA BIOS, and QEMU keymaps. On a REDMI Turbo 4 Pro (Android 17, arm64) the app launched, created a sparse virtual disk, started QEMU/TCG, connected QMP and the built-in VNC client, and reached SeaBIOS. The blank disk correctly reported `No bootable device`.
+> This APK bundles a real QEMU 11.1.3 arm64 engine (Termux build) with SeaBIOS, VGA BIOS, and QEMU keymaps. On a REDMI Turbo 4 Pro (Android 17, arm64) the app launched, created a sparse virtual disk, started QEMU/TCG, connected QMP and the built-in VNC client, and reached SeaBIOS. A blank disk correctly reported `No bootable device`. The first real guest OS boot is also verified: **TinyCore Linux 15.0** boots from an imported ISO on the same device.
 >
 > **Windows XP / 7 / 10 boot is not verified yet.** No Windows installation ISO was used in this session. The presets are configuration only. No screenshot, log, or boot result in this repository is simulated.
 
@@ -28,6 +28,7 @@ An independent, open-source PC emulator for Android. Reboot PC is inspired by th
 | VM Doctor local log diagnosis | Implemented |
 | Bundled QEMU engine (11.1.3, arm64) | **Included** |
 | SeaBIOS boot + QMP/VNC display on a real device | Verified on REDMI Turbo 4 Pro |
+| Real guest OS boot from an imported ISO | **Verified: TinyCore Linux 15.0** |
 | Browser links to official image download pages | Implemented |
 | Windows XP / 7 / 10 boot verification | **Not verified** |
 | Snapshots, shared folders, system downloads, DeviceDB | Not implemented (see roadmap) |
@@ -78,9 +79,10 @@ Tested on a REDMI Turbo 4 Pro (25053RT47C, Android 17 / SDK 37, arm64-v8a, 12 GB
 - QEMU 11.1.3 starts from the APK native library directory, loads SeaBIOS and the VGA ROM, opens QMP and VNC unix sockets.
 - The built-in VNC client connects and renders SeaBIOS at 720×400; the runner status shows running.
 - Blank disk output: `Boot failed: not a bootable disk` / `No bootable device.` (expected).
+- **TinyCore Linux 15.0** boots successfully from an ISO imported through the app (project-owner test).
 - Engine exit and log capture work; VM Doctor reads the real log.
 
-Not yet verified: booting Windows XP/7/10 or any guest OS from an imported ISO. That requires a Windows ISO you legally own (or a free system such as FreeDOS, ReactOS, KolibriOS, Alpine, or TinyCore). The System Center now links to official download pages.
+Not yet verified: booting Windows XP/7/10. That requires a Windows ISO you legally own. The System Center links to official download pages for free systems (FreeDOS, ReactOS, Alpine, KolibriOS) and Windows evaluation media.
 
 ## Roadmap
 

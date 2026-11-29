@@ -24,8 +24,7 @@ A modern, offline-first Android PC emulator shell with a real engine integration
 
 - Verified Windows XP/7/10 boot. Presets are configuration only; no Windows ISO was used.
 - Snapshots, shared folders, downloadable system images, DeviceDB, audio, networking.
-- Verified boot of any guest OS from ISO (engine reaches SeaBIOS on real hardware).
 
 ## Acceptance
 
-The management product is usable. QEMU/TCG starts, SeaBIOS runs, and the display/control pipeline works on a real device. Any claim of "runs Windows" is withheld until an end-to-end boot is recorded on hardware.
+The management product is usable. QEMU/TCG starts, SeaBIOS runs, the display/control pipeline works on a real device, and TinyCore Linux 15.0 boots from an imported ISO. Any claim of "runs Windows" is withheld until an end-to-end Windows boot is recorded.

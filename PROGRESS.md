@@ -8,7 +8,7 @@ Build date: 2026-11-29 (Asia/Shanghai).
 - APK SHA-256: `1000e8119a54989669f02af59d3796d6c9471281fb381a4e889d69c3a0150445`.
 - Tests: 66 passed, 0 failed.
 - Real device (REDMI Turbo 4 Pro, Android 17, arm64): install, launch, VM creation, QEMU 11.1.3 + SeaBIOS, QMP and VNC connected, display 720x400, blank disk reports "No bootable device". No crash.
-- Guest OS boot from ISO: not yet tested.
+- Guest OS boot: **TinyCore Linux 15.0 boots successfully** from an imported ISO (project-owner test).
 - Windows XP / 7 / 10: configurations only, unverified.
 
 ## Engine
@@ -33,3 +33,4 @@ Build date: 2026-11-29 (Asia/Shanghai).
 2. Fix any VNC/input issues found on hardware.
 3. Verify Windows 7 / 10 only after real boots.
 4. Add snapshot and shared-folder work.
+5. Add TinyCore Linux to the in-app image recommendations with its verified status.

@@ -26,6 +26,7 @@
 ### Verified
 
 - REDMI Turbo 4 Pro (Android 17, arm64-v8a): install, launch, VM creation, QEMU/TCG start, SeaBIOS 720x400 over VNC, QMP connection, blank-disk "No bootable device".
+- First real guest OS boot: **TinyCore Linux 15.0** boots from an ISO imported through the app (project-owner test).
 
 ### Not included
 
@@ -34,7 +35,7 @@
 
 ### Known issues
 
-- Booting a guest OS from an imported ISO is not yet verified.
+- Windows XP / 7 / 10 ISO boot is not yet verified.
 - Windows 10 under TCG may be unusably slow on mobile hardware.
 - The engine bundle increases the APK to about 22 MB; installed size is larger.
 - QEMU and its library set are pinned to Termux 11.1.3; updates require re-verifying the ELF closure and boot.

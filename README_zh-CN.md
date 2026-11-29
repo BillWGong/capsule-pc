@@ -6,7 +6,7 @@
 
 > **Alpha 0.1.0 状态**
 >
-> 这个 APK 已内置真实的 QEMU 11.1.3 arm64 引擎（Termux 构建），包含 SeaBIOS、VGA BIOS 与 QEMU 键位表。在 REDMI Turbo 4 Pro（Android 17，arm64）上，应用成功启动、创建稀疏虚拟磁盘、启动 QEMU/TCG、连接 QMP 和内置 VNC 客户端，并进入 SeaBIOS。空磁盘正确提示 `No bootable device`。
+> 这个 APK 已内置真实的 QEMU 11.1.3 arm64 引擎（Termux 构建），包含 SeaBIOS、VGA BIOS 与 QEMU 键位表。在 REDMI Turbo 4 Pro（Android 17，arm64）上，应用成功启动、创建稀疏虚拟磁盘、启动 QEMU/TCG、连接 QMP 和内置 VNC 客户端，并进入 SeaBIOS。空磁盘正确提示 `No bootable device`。首个真实客户机系统启动也已验证：**TinyCore Linux 15.0** 可以从导入的 ISO 成功启动。
 >
 > **Windows XP / 7 / 10 的启动尚未验证。** 本次没有使用 Windows 安装 ISO。系统预设只是配置，不代表已兼容。仓库中没有任何伪造的截图、日志或启动结果。
 
@@ -28,6 +28,7 @@
 | VM Doctor 本地日志诊断 | 已实现 |
 | 内置 QEMU 引擎（11.1.3，arm64） | **已包含** |
 | 真机 SeaBIOS 启动 + QMP/VNC 显示 | 已在 REDMI Turbo 4 Pro 验证 |
+| 导入 ISO 启动真实客户机系统 | **已验证：TinyCore Linux 15.0** |
 | 浏览器官方镜像下载入口 | 已实现 |
 | Windows XP / 7 / 10 启动验证 | **未验证** |
 | 快照、共享目录、系统下载、DeviceDB | 未实现（见路线图） |
@@ -78,9 +79,10 @@ export ANDROID_HOME=/path/to/android-sdk
 - QEMU 11.1.3 从 APK 原生库目录启动，成功加载 SeaBIOS 与 VGA ROM，打开 QMP 与 VNC unix socket。
 - 内置 VNC 客户端连接成功，渲染 720×400 的 SeaBIOS 画面，运行状态显示“运行中”。
 - 空磁盘输出：`Boot failed: not a bootable disk` / `No bootable device.`（符合预期）。
+- **TinyCore Linux 15.0** 通过应用导入 ISO 后成功启动（项目所有者实测）。
 - 引擎退出码与日志采集正常，VM Doctor 读取真实日志。
 
-尚未验证：从导入的 ISO 启动 Windows XP / 7 / 10 或其他客户机系统。需要使用你合法拥有的 Windows ISO，或 FreeDOS、ReactOS、KolibriOS、Alpine、TinyCore 等免费系统。系统中心已提供官方下载页的浏览器入口。
+尚未验证：Windows XP / 7 / 10 的启动。需要使用你合法拥有的 Windows ISO。系统中心已提供 FreeDOS、ReactOS、Alpine、KolibriOS 与 Windows 评估版的官方下载页。
 
 ## 路线图
 
