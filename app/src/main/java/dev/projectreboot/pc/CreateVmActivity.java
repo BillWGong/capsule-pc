@@ -27,7 +27,6 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.RandomAccessFile;
-import java.util.List;
 
 import dev.projectreboot.pc.data.SystemCatalog;
 import dev.projectreboot.pc.data.Vm;
@@ -141,7 +140,7 @@ public class CreateVmActivity extends BaseActivity {
 
         ScrollView scroll = new ScrollView(this);
         contentBox = Ui.column(this);
-        Ui.pad(contentBox, 20, 8, 20, 28);
+        Ui.pad(contentBox, Ui.contentPad(this), 8, Ui.contentPad(this), 28);
         scroll.addView(contentBox, new ScrollView.LayoutParams(Ui.MATCH, Ui.WRAP));
         root.addView(scroll, Ui.lp(Ui.MATCH, 0, 1));
 
@@ -230,7 +229,10 @@ public class CreateVmActivity extends BaseActivity {
     }
 
     private void readName() {
-        if (nameInput != null) name = nameInput.getText().toString();
+        if (nameInput != null) {
+            name = nameInput.getText().toString();
+            if (name.length() > 48) name = name.substring(0, 48);
+        }
     }
 
     // ---- step 1: system ---------------------------------------------------
@@ -811,6 +813,7 @@ public class CreateVmActivity extends BaseActivity {
             return;
         }
         name = name.trim();
+        if (name.length() > 48) name = name.substring(0, 48);
         long diskBytes = diskGb * 1024L * 1024L * 1024L;
         long free = SmartVm.freeBytes(this);
         boolean needDisk = editing == null || !store.diskFile(editing).exists();

@@ -1,6 +1,5 @@
 package dev.projectreboot.pc;
 
-import android.app.Activity;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.os.Build;

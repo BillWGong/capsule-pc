@@ -25,9 +25,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import dev.projectreboot.pc.R;
 
 public final class Ui {
@@ -40,6 +37,13 @@ public final class Ui {
 
     public static int dp(Context c, float v) {
         return Math.round(v * c.getResources().getDisplayMetrics().density);
+    }
+
+    /** Keeps cards readable on tablets and foldables while using full width on phones. */
+    public static int contentPad(Context c) {
+        int w = c.getResources().getConfiguration().screenWidthDp;
+        if (w > 600) return Math.max(20, (w - 560) / 2);
+        return 20;
     }
 
     public static LinearLayout column(Context c) {
@@ -362,9 +366,5 @@ public final class Ui {
 
     public static void smoothScrollTo(ScrollView sv, View target) {
         sv.post(() -> sv.smoothScrollTo(0, target.getTop()));
-    }
-
-    public static List<String> labels() {
-        return new ArrayList<>();
     }
 }

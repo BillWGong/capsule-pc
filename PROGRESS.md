@@ -5,14 +5,15 @@ Build date: 2026-11-29 (Asia/Shanghai).
 ## State
 
 - App compiles and signs: `dist/reboot-pc-0.1.0-alpha.apk`.
+- APK SHA-256: `b18ddd527f3fc25b81dcf12479a0ec81b106a60a9d24cb3f5f492c01bb370b3f`.
 - Tests: 66 passed, 0 failed.
-- APK structural checks: `aapt2 dump badging`, `dexdump` (167 classes), `apksigner verify` (v2/v3).
+- APK structural checks: `aapt2 dump badging`, `dexdump` (171 classes), `apksigner verify` (v2/v3), zero permissions.
 - Real-device launch: not performed (no ADB device).
 - Engine boot: not performed (no engine binary).
 
 ## Environment findings
 
-- SDK: `/Users/billwgong/Documents/Codex/.../toolchain/android-sdk` (platform 35, build-tools 35.0.0).
+- SDK: a local Android SDK installation (platform 35, build-tools 35.0.0); absolute path omitted.
 - No NDK, no emulator/system image, no Gradle cache, DNS blocked.
 - adb present but `adb devices` empty.
 

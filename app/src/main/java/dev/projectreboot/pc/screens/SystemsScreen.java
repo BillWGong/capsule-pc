@@ -22,7 +22,7 @@ public final class SystemsScreen {
         scroll.setFillViewport(true);
         LinearLayout root = Ui.column(a);
         root.setBackgroundColor(t.bg);
-        Ui.pad(root, 20, 14, 20, 28);
+        Ui.pad(root, Ui.contentPad(a), 14, Ui.contentPad(a), 28);
         scroll.addView(root, new ScrollView.LayoutParams(Ui.MATCH, Ui.WRAP));
 
         root.addView(Ui.header(a, t, a.getString(R.string.systems_title),

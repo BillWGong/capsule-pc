@@ -329,6 +329,7 @@ public class RunnerActivity extends BaseActivity {
         } catch (Exception e) {
             log("reboot: process start failed: " + e.getClass().getSimpleName() + ": " + e.getMessage());
             setStatus(STATUS_FAILED);
+            inputBar.setVisibility(View.GONE);
             showFailedPanel(e.getMessage());
         }
         refreshConsole();
@@ -745,7 +746,7 @@ public class RunnerActivity extends BaseActivity {
     }
 
     private void showDoctor() {
-        String log = LogStore.read(logFile);
+        String log = currentSessionLog();
         boolean engineMissing = status == STATUS_ENGINE_MISSING;
         File img = store.imageFile(vm);
         boolean imageExists = img == null || img.exists();
@@ -850,13 +851,18 @@ public class RunnerActivity extends BaseActivity {
         if (consoleVisible) main.post(this::refreshConsole);
     }
 
+    private String currentSessionLog() {
+        String log = LogStore.read(logFile);
+        int i = log.lastIndexOf("--- session start ---");
+        return i > 0 ? log.substring(i) : log;
+    }
+
     private void append(String raw) {
         LogStore.append(logFile, raw);
         if (consoleVisible) main.post(this::refreshConsole);
     }
 
-    private void updateModeChips() {
-        boolean trackpad = display.mode() == VncView.MODE_TRACKPAD;
+    private void updateModeChips() {        boolean trackpad = display.mode() == VncView.MODE_TRACKPAD;
         modeTrackpad.setTextColor(trackpad ? 0xFF0A1B3D : 0xFFC9D1DC);
         modeTrackpad.setBackground(Ui.rounded(trackpad ? 0xFF7AA2FF : 0xFF20232A,
                 Ui.dp(this, 999), 0, 0));
@@ -875,10 +881,6 @@ public class RunnerActivity extends BaseActivity {
         StringBuilder sb = new StringBuilder();
         for (String s : list) sb.append(quote(s)).append(' ');
         return sb.toString().trim();
-    }
-
-    private static String join(String[] a) {
-        return String.join(" ", a);
     }
 
     private static void sleep(long ms) {

@@ -75,7 +75,9 @@ public final class Passport {
             SystemCatalog.Os os = SystemCatalog.byId(osId);
             Vm vm = new Vm();
             vm.id = UUID.randomUUID().toString();
-            vm.name = m.optString("name", SystemCatalog.label(osId));
+            String name = m.optString("name", SystemCatalog.label(osId)).replaceAll("[\\p{Cntrl}]", "");
+            if (name.length() > 64) name = name.substring(0, 64);
+            vm.name = name;
             vm.osId = os.id;
             vm.guestArch = os.arch;
             vm.cpuModel = os.cpuModel;

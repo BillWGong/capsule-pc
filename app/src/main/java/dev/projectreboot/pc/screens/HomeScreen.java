@@ -1,7 +1,6 @@
 package dev.projectreboot.pc.screens;
 
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -33,7 +32,7 @@ public final class HomeScreen {
         scroll.setFillViewport(true);
         LinearLayout root = Ui.column(a);
         root.setBackgroundColor(t.bg);
-        Ui.pad(root, 20, 14, 20, 28);
+        Ui.pad(root, Ui.contentPad(a), 14, Ui.contentPad(a), 28);
         scroll.addView(root, new ScrollView.LayoutParams(Ui.MATCH, Ui.WRAP));
 
         LinearLayout headerRow = Ui.row(a);

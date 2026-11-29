@@ -36,11 +36,13 @@ public class VmDetailActivity extends BaseActivity {
 
     public static final String EXTRA_VM_ID = "vm_id";
     private static final int REQ_EXPORT = 71;
+    private static final int REQ_EXPORT_LOG = 72;
 
     private VmStore store;
     private Vm vm;
     private LinearLayout content;
     private String pendingPassport;
+    private String pendingLog;
     private boolean resumedOnce;
 
     @Override
@@ -94,7 +96,7 @@ public class VmDetailActivity extends BaseActivity {
 
         ScrollView scroll = new ScrollView(this);
         content = Ui.column(this);
-        Ui.pad(content, 20, 8, 20, 28);
+        Ui.pad(content, Ui.contentPad(this), 8, Ui.contentPad(this), 28);
         scroll.addView(content, new ScrollView.LayoutParams(Ui.MATCH, Ui.WRAP));
         root.addView(scroll, Ui.lp(Ui.MATCH, 0, 1));
         setContentView(root);
@@ -252,8 +254,8 @@ public class VmDetailActivity extends BaseActivity {
         LinearLayout body = Ui.column(this);
         Ui.pad(body, 22, 4, 22, 12);
         String log = LogStore.tail(store.logFile(vm), 400);
-        if (log.isEmpty()) log = getString(R.string.logs_empty);
-        TextView tv = Ui.text(this, log, 10, t.text2, false);
+        final String logText = log.isEmpty() ? getString(R.string.logs_empty) : log;
+        TextView tv = Ui.text(this, logText, 10, t.text2, false);
         tv.setTypeface(Typeface.MONOSPACE);
         tv.setTextIsSelectable(true);
         tv.setBackground(Ui.rounded(t.surfaceAlt, Ui.dp(this, 10), 0, 0));
@@ -269,11 +271,32 @@ public class VmDetailActivity extends BaseActivity {
             s.dismiss();
             showDoctor();
         }), Ui.lp(0, Ui.WRAP, 1));
+        TextView export = Ui.button(this, t, getString(R.string.logs_export), false,
+                () -> exportLog(logText));
+        LinearLayout.LayoutParams elp = Ui.lp(0, Ui.WRAP, 1);
+        elp.leftMargin = Ui.dp(this, 8);
+        row.addView(export, elp);
         s.add(body);
+    }
+
+    private void exportLog(String log) {
+        try {
+            pendingLog = log;
+            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType("text/plain");
+            String safe = vm.name.replaceAll("[^A-Za-z0-9\\u4e00-\\u9fa5_-]", "_");
+            i.putExtra(Intent.EXTRA_TITLE, "reboot-log-" + safe + ".txt");
+            startActivityForResult(i, REQ_EXPORT_LOG);
+        } catch (Exception e) {
+            Ui.toast(this, getString(R.string.passport_export_failed));
+        }
     }
 
     private void showDoctor() {
         String log = LogStore.read(store.logFile(vm));
+        int session = log.lastIndexOf("--- session start ---");
+        if (session > 0) log = log.substring(session);
         boolean engineMissing = !EngineManager.probe(this).available;
         File img = store.imageFile(vm);
         boolean imageExists = img == null || img.exists();
@@ -367,6 +390,16 @@ public class VmDetailActivity extends BaseActivity {
                 if (out == null) throw new IllegalStateException();
                 out.write(pendingPassport.getBytes(StandardCharsets.UTF_8));
                 Ui.toast(this, getString(R.string.passport_export_success));
+            } catch (Exception e) {
+                Ui.toast(this, getString(R.string.passport_export_failed));
+            }
+        } else if (requestCode == REQ_EXPORT_LOG && resultCode == Activity.RESULT_OK && data != null) {
+            Uri uri = data.getData();
+            if (uri == null || pendingLog == null) return;
+            try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                if (out == null) throw new IllegalStateException();
+                out.write(pendingLog.getBytes(StandardCharsets.UTF_8));
+                Ui.toast(this, getString(R.string.logs_exported));
             } catch (Exception e) {
                 Ui.toast(this, getString(R.string.passport_export_failed));
             }
