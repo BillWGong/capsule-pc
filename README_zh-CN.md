@@ -53,7 +53,9 @@ KANG 曾让普通用户不必手写 QEMU 参数就能在手机上跑 PC。如今
 
 ## 安装
 
-APK：`dist/capsule-pc-0.1.0-alpha.apk`
+**[下载 Alpha APK](https://github.com/BillWGong/capsule-pc/releases/tag/v0.1.0-alpha)**（arm64，Android 8.0+）
+
+本地构建输出：`dist/capsule-pc-0.1.0-alpha.apk`
 
 ```text
 SHA-256 4492905f949c845ccadc66a8dc7ae35eb2e459f4904f9cf0e1aeb042a916ebf6
