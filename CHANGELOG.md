@@ -2,6 +2,11 @@
 
 ## 0.1.0-alpha — 2026-11-29
 
+### Changed
+
+- Renamed the product from the internal codename Project Reboot / Reboot PC to **Capsule PC / 胶囊电脑**. The alpha package id remains `dev.projectreboot.pc` to preserve existing VM data; a package migration is planned before the public release.
+- Passport exports now use the `capsule-passport/1` schema; imports still accept the legacy `reboot-passport/1` documents.
+
 ### Added
 
 - Bundled QEMU 11.1.3 arm64 engine with 68 runtime libraries, SeaBIOS, VGA BIOS, and keymaps.

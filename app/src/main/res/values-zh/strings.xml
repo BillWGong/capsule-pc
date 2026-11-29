@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Reboot PC</string>
+    <string name="app_name">胶囊电脑</string>
     <string name="app_tagline">你的 PC，就在口袋里。</string>
 
     <string name="nav_computers">我的电脑</string>
@@ -102,7 +102,7 @@
     <string name="settings_engine_paths">引擎查找路径</string>
     <string name="settings_diagnostics">诊断信息</string>
     <string name="settings_logs">运行日志目录</string>
-    <string name="settings_about">关于 Reboot PC</string>
+    <string name="settings_about">关于胶囊电脑</string>
     <string name="settings_about_value">版本 0.1.0 Alpha</string>
     <string name="settings_licenses">开源许可证</string>
     <string name="settings_licenses_value">Apache-2.0 · 第三方组件</string>
@@ -303,7 +303,7 @@
     <string name="logs_export">导出日志</string>
     <string name="logs_exported">日志已导出</string>
     <string name="about_title">关于</string>
-    <string name="about_body">Reboot PC 是一个独立的开源 Android PC 模拟器项目，受早期 KANG 虚拟机的产品理念启发，不使用其任何专有代码或资源。</string>
+    <string name="about_body">胶囊电脑（Capsule PC）是一个独立的开源 Android PC 模拟器项目，受早期 KANG 虚拟机的产品理念启发，不使用其任何专有代码或资源。</string>
     <string name="language_dialog">选择语言</string>
     <string name="theme_dialog">选择外观</string>
     <string name="toast_error">操作失败</string>

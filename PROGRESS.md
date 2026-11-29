@@ -4,8 +4,9 @@ Build date: 2026-11-29 (Asia/Shanghai).
 
 ## State
 
-- App compiles and signs: `dist/reboot-pc-0.1.0-alpha.apk` (22 MB with engine).
-- APK SHA-256: `1000e8119a54989669f02af59d3796d6c9471281fb381a4e889d69c3a0150445`.
+- Product brand: **Capsule PC / 胶囊电脑** (formerly Project Reboot). Alpha package remains `dev.projectreboot.pc` to preserve test VMs.
+- App compiles and signs: `dist/capsule-pc-0.1.0-alpha.apk` (22 MB with engine).
+- APK SHA-256: `4492905f949c845ccadc66a8dc7ae35eb2e459f4904f9cf0e1aeb042a916ebf6`.
 - Tests: 66 passed, 0 failed.
 - Real device (REDMI Turbo 4 Pro, Android 17, arm64): install, launch, VM creation, QEMU 11.1.3 + SeaBIOS, QMP and VNC connected, display 720x400, blank disk reports "No bootable device". No crash.
 - Guest OS boot: **TinyCore Linux 15.0 boots successfully** from an imported ISO (project-owner test).

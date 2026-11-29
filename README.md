@@ -1,8 +1,10 @@
-# Reboot PC
+# Capsule PC
 
 **Your PC. In your pocket.**
 
-An independent, open-source PC emulator for Android. Reboot PC is inspired by the product idea of the early KANG virtual machine (2017–2018) but shares no code, branding, icons, or proprietary assets with it.
+An independent, open-source PC emulator for Android. Capsule PC is inspired by the product idea of the early KANG virtual machine (2017–2018) but shares no code, branding, icons, or proprietary assets with it.
+
+The first alpha was developed under the internal codename **Project Reboot**. To preserve existing test machines, this build keeps the package id `dev.projectreboot.pc`; a migration to the `capsulepc` namespace is planned before the public release.
 
 > **Alpha 0.1.0 status**
 >
@@ -35,7 +37,7 @@ An independent, open-source PC emulator for Android. Reboot PC is inspired by th
 
 ## Why
 
-KANG made running a PC on a phone approachable in an era when emulators required manual QEMU configuration. Its resources are now partly lost, its servers are offline, and the original app no longer starts on modern Android. Reboot PC takes the idea seriously: a modern, beginner-friendly emulator that does not depend on a developer server to keep working.
+KANG made running a PC on a phone approachable in an era when emulators required manual QEMU configuration. Its resources are now partly lost, its servers are offline, and the original app no longer starts on modern Android. Capsule PC takes the idea seriously: a modern, beginner-friendly emulator that does not depend on a developer server to keep working.
 
 No root. No Termux requirement. No account. No ads or trackers. No telemetry. Guest networking is disabled by default. Display and control channels stay on local unix sockets inside app-private storage.
 
@@ -51,10 +53,10 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [BUILD.md](BUILD.md).
 
 ## Install
 
-APK: `dist/reboot-pc-0.1.0-alpha.apk`
+APK: `dist/capsule-pc-0.1.0-alpha.apk`
 
 ```text
-SHA-256 1000e8119a54989669f02af59d3796d6c9471281fb381a4e889d69c3a0150445
+SHA-256 4492905f949c845ccadc66a8dc7ae35eb2e459f4904f9cf0e1aeb042a916ebf6
 ```
 
 Signed with a local debug key (v2/v3). Enable installation from unknown sources. The app requests no permissions.
@@ -94,6 +96,6 @@ Not yet verified: booting Windows XP/7/10. That requires a Windows ISO you legal
 
 ## Independence and licenses
 
-Reboot PC is licensed under Apache-2.0. The bundle includes QEMU 11.1.3 (GPL-2.0) and its runtime libraries from the Termux project; corresponding source and license information are listed in [THIRD_PARTY.md](THIRD_PARTY.md) and [native/ENGINE_PROVENANCE.md](native/ENGINE_PROVENANCE.md). Material icon paths are Apache-2.0.
+Capsule PC is licensed under Apache-2.0. The bundle includes QEMU 11.1.3 (GPL-2.0) and its runtime libraries from the Termux project; corresponding source and license information are listed in [THIRD_PARTY.md](THIRD_PARTY.md) and [native/ENGINE_PROVENANCE.md](native/ENGINE_PROVENANCE.md). Material icon paths are Apache-2.0.
 
 This project does not distribute Windows images, activation tools, or product keys. Use installation media you legally own.

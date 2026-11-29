@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Reboot PC</string>
+    <string name="app_name">Capsule PC</string>
     <string name="app_tagline">Your PC. In your pocket.</string>
 
     <string name="nav_computers">Computers</string>
@@ -102,7 +102,7 @@
     <string name="settings_engine_paths">Engine search paths</string>
     <string name="settings_diagnostics">Diagnostics</string>
     <string name="settings_logs">Runtime log folder</string>
-    <string name="settings_about">About Reboot PC</string>
+    <string name="settings_about">About Capsule PC</string>
     <string name="settings_about_value">Version 0.1.0 Alpha</string>
     <string name="settings_licenses">Open source licenses</string>
     <string name="settings_licenses_value">Apache-2.0 · third-party notices</string>
@@ -303,7 +303,7 @@
     <string name="logs_export">Export log</string>
     <string name="logs_exported">Log exported</string>
     <string name="about_title">About</string>
-    <string name="about_body">Reboot PC is an independent, open-source Android PC emulator inspired by the product idea of the early KANG virtual machine. It contains no proprietary KANG code or assets.</string>
+    <string name="about_body">Capsule PC is an independent, open-source Android PC emulator inspired by the product idea of the early KANG virtual machine. It contains no proprietary KANG code or assets.</string>
     <string name="language_dialog">Choose language</string>
     <string name="theme_dialog">Choose appearance</string>
     <string name="toast_error">Operation failed</string>

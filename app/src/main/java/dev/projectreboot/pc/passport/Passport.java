@@ -20,7 +20,8 @@ import dev.projectreboot.pc.data.Vm;
  */
 public final class Passport {
 
-    public static final String SCHEMA = "reboot-passport/1";
+    public static final String SCHEMA = "capsule-passport/1";
+    public static final String LEGACY_SCHEMA = "reboot-passport/1";
 
     private Passport() {
     }
@@ -58,7 +59,7 @@ public final class Passport {
             root.put("device", dev);
             root.put("verified", false);
             root.put("knownIssues", new org.json.JSONArray());
-            root.put("generator", "Reboot PC 0.1.0-alpha");
+            root.put("generator", "Capsule PC 0.1.0-alpha");
         } catch (JSONException ignored) {
         }
         return root.toString();
@@ -68,7 +69,8 @@ public final class Passport {
     public static Vm fromJson(String json) {
         try {
             JSONObject root = new JSONObject(json);
-            if (!SCHEMA.equals(root.optString("schema"))) return null;
+            String schema = root.optString("schema");
+            if (!SCHEMA.equals(schema) && !LEGACY_SCHEMA.equals(schema)) return null;
             JSONObject m = root.optJSONObject("machine");
             if (m == null) return null;
             String osId = m.optString("osId", "xp");

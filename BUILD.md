@@ -1,4 +1,4 @@
-# Building Reboot PC
+# Building Capsule PC
 
 ## Requirements
 
@@ -38,8 +38,10 @@ The script:
 Output:
 
 ```
-dist/reboot-pc-0.1.0-alpha.apk
+dist/capsule-pc-0.1.0-alpha.apk
 ```
+
+The alpha package id is `dev.projectreboot.pc` (historical codename) so existing test machines survive reinstallation. A package migration to the `capsulepc` namespace is planned for the public release.
 
 The debug keystore is generated at `.keystore/debug.jks` on first build and is gitignored. **Do not use it for public releases.**
 

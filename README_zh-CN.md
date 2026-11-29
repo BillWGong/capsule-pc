@@ -1,8 +1,10 @@
-# Reboot PC
+# Capsule PC / 胶囊电脑
 
 **你的 PC，就在口袋里。**
 
 一个独立的开源 Android PC 模拟器。产品理念受 2017—2018 年的 KANG 虚拟机启发，但不包含 KANG 的任何代码、品牌、图标或专有资源。
+
+首个 Alpha 的开发代号是 Project Reboot。为避免影响已有测试虚拟机，本版 package 仍为 `dev.projectreboot.pc`；正式公开发布前会迁移到 `capsulepc` 命名空间。
 
 > **Alpha 0.1.0 状态**
 >
@@ -35,7 +37,7 @@
 
 ## 为什么做这个项目
 
-KANG 曾让普通用户不必手写 QEMU 参数就能在手机上跑 PC。如今它的部分资源失传、服务器停运，原版应用也无法在 Android 17 上启动。Reboot PC 认真对待这个想法：现代、易用、离线可用，不依赖开发者服务器。
+KANG 曾让普通用户不必手写 QEMU 参数就能在手机上跑 PC。如今它的部分资源失传、服务器停运，原版应用也无法在 Android 17 上启动。Capsule PC 认真对待这个想法：现代、易用、离线可用，不依赖开发者服务器。
 
 不需要 Root，不要求 Termux，不需要账号，无广告与跟踪，无遥测。老系统默认不联网。显示与控制通道全部是应用私有目录内的 unix socket，不监听局域网或公网。
 
@@ -51,10 +53,10 @@ KANG 曾让普通用户不必手写 QEMU 参数就能在手机上跑 PC。如今
 
 ## 安装
 
-APK：`dist/reboot-pc-0.1.0-alpha.apk`
+APK：`dist/capsule-pc-0.1.0-alpha.apk`
 
 ```text
-SHA-256 1000e8119a54989669f02af59d3796d6c9471281fb381a4e889d69c3a0150445
+SHA-256 4492905f949c845ccadc66a8dc7ae35eb2e459f4904f9cf0e1aeb042a916ebf6
 ```
 
 使用本地调试密钥签名（v2/v3），安装时需允许未知来源。应用不申请任何权限。

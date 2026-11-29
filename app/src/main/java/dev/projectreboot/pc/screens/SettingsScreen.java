@@ -76,7 +76,7 @@ public final class SettingsScreen {
                 a.getString(R.string.settings_licenses_value), () -> showLicenses(a)));
         root.addView(about);
 
-        TextView footnote = Ui.text(a, "Project Reboot · 0.1.0-alpha", 11, t.text3, false);
+        TextView footnote = Ui.text(a, "Capsule PC · 0.1.0-alpha", 11, t.text3, false);
         footnote.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams flp = Ui.lp(Ui.MATCH, Ui.WRAP);
         flp.topMargin = Ui.dp(a, 26);
@@ -274,7 +274,7 @@ public final class SettingsScreen {
         body.addView(tv);
         LinearLayout.LayoutParams lp = Ui.lp(Ui.MATCH, Ui.WRAP);
         lp.topMargin = Ui.dp(a, 14);
-        body.addView(Ui.text(a, "Your PC. In your pocket.\n0.1.0-alpha · Project Reboot",
+        body.addView(Ui.text(a, "Your PC. In your pocket.\n0.1.0-alpha · Capsule PC",
                 12, t.text3, false), lp);
         s.add(body);
     }
@@ -284,7 +284,7 @@ public final class SettingsScreen {
         Ui.DialogSheet s = Ui.sheet(a, t, a.getString(R.string.settings_licenses));
         LinearLayout body = Ui.column(a);
         Ui.pad(body, 22, 4, 22, 16);
-        body.addView(Ui.text(a, "Reboot PC application code: Apache-2.0\n\n"
+        body.addView(Ui.text(a, "Capsule PC application code: Apache-2.0\n\n"
                 + "QEMU: GPL-2.0. This build does not bundle QEMU binaries.\n\n"
                 + "Material icon paths: Apache-2.0 (Google).\n\n"
                 + "No KANG code, branding, icons, or proprietary resources are used.",
@@ -301,7 +301,7 @@ public final class SettingsScreen {
     private static void copy(MainActivity a, String text) {
         ClipboardManager cm = (ClipboardManager) a.getSystemService(Context.CLIPBOARD_SERVICE);
         if (cm != null) {
-            cm.setPrimaryClip(ClipData.newPlainText("Reboot PC", text));
+            cm.setPrimaryClip(ClipData.newPlainText("Capsule PC", text));
             Ui.toast(a, a.getString(R.string.common_copied));
         }
     }

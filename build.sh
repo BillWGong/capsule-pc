@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reboot PC - offline APK build (aapt2 + javac + d8 + apksigner).
+# Capsule PC - offline APK build (aapt2 + javac + d8 + apksigner).
 # No Gradle/AndroidX dependency is required.
 set -euo pipefail
 
@@ -112,9 +112,9 @@ if [[ ! -f "$KEYSTORE" ]]; then
   mkdir -p "$ROOT/.keystore"
   keytool -genkeypair -keystore "$KEYSTORE" -storepass android -keypass android \
     -alias rebootdebug -keyalg RSA -keysize 2048 -validity 10000 \
-    -dname "CN=Reboot PC Debug,O=Project Reboot,C=CN" >/dev/null
+    -dname "CN=Capsule PC Debug,O=Capsule PC,C=CN" >/dev/null
 fi
-APK="$ROOT/dist/reboot-pc-0.1.0-alpha.apk"
+APK="$ROOT/dist/capsule-pc-0.1.0-alpha.apk"
 "$BT/apksigner" sign --ks "$KEYSTORE" --ks-pass pass:android --key-pass pass:android \
   --out "$APK" "$BUILD/aligned.apk"
 "$BT/apksigner" verify --print-certs "$APK" | head -4

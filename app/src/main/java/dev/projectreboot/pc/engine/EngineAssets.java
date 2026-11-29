@@ -34,7 +34,7 @@ public final class EngineAssets {
                 }
             }
         } catch (Exception e) {
-            android.util.Log.w("RebootPC", "keymaps failed", e);
+            android.util.Log.w("CapsulePC", "keymaps failed", e);
         }
         return dir;
     }
@@ -48,9 +48,9 @@ public final class EngineAssets {
                 int n;
                 while ((n = in.read(buf)) > 0) fos.write(buf, 0, n);
             }
-            android.util.Log.i("RebootPC", "engine asset: " + out.getName() + " " + out.length());
+            android.util.Log.i("CapsulePC", "engine asset: " + out.getName() + " " + out.length());
         } catch (Exception e) {
-            android.util.Log.w("RebootPC", "asset failed: " + asset + " " + e);
+            android.util.Log.w("CapsulePC", "asset failed: " + asset + " " + e);
         }
     }
 }

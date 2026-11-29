@@ -11,7 +11,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Reboot PC version
+      label: Capsule PC version
       placeholder: 0.1.0-alpha
     validations:
       required: true

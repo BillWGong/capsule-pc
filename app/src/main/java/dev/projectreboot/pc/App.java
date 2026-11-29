@@ -14,7 +14,7 @@ import android.util.Log;
 
 public class App extends Application {
 
-    public static final String TAG = "RebootPC";
+    public static final String TAG = "CapsulePC";
 
     @Override
     public void onCreate() {

@@ -16,7 +16,7 @@ public final class QemuCommand {
     public static List<String> build(QemuSpec s) {
         List<String> a = new ArrayList<>();
         a.add("-name");
-        a.add(s.vmName == null ? "reboot-pc" : s.vmName);
+        a.add(s.vmName == null ? "capsule-pc" : s.vmName);
         a.add("-machine");
         a.add("pc");
         a.add("-accel");

@@ -247,13 +247,13 @@ public class RunnerActivity extends BaseActivity {
 
     private void startEngine() {
         engine = EngineManager.probe(this);
-        log("reboot: --- session start ---");
-        log("reboot: machine=" + vm.name + " os=" + vm.osId + " cpu=" + vm.cpuModel
+        log("capsule: --- session start ---");
+        log("capsule: machine=" + vm.name + " os=" + vm.osId + " cpu=" + vm.cpuModel
                 + " cores=" + vm.cores + " ram=" + vm.ramMb + "MB disk=" + vm.diskGb + "GB");
-        log("reboot: device ABI=" + engine.abi + " android=" + Build.VERSION.RELEASE);
+        log("capsule: device ABI=" + engine.abi + " android=" + Build.VERSION.RELEASE);
         if (!engine.available) {
-            for (String p : engine.checked) log("reboot: engine not found: " + p);
-            log("reboot: launch aborted - this APK does not contain an executable QEMU engine");
+            for (String p : engine.checked) log("capsule: engine not found: " + p);
+            log("capsule: launch aborted - this APK does not contain an executable QEMU engine");
             setStatus(STATUS_ENGINE_MISSING);
             showMissingPanel();
             consoleVisible = true;
@@ -293,8 +293,8 @@ public class RunnerActivity extends BaseActivity {
         List<String> cmd = new ArrayList<>();
         cmd.add(engine.path);
         cmd.addAll(args);
-        log("reboot: exec " + quote(engine.path));
-        log("reboot: args " + quoteAll(args));
+        log("capsule: exec " + quote(engine.path));
+        log("capsule: args " + quoteAll(args));
 
         try {
             ProcessBuilder pb = new ProcessBuilder(cmd);
@@ -325,7 +325,7 @@ public class RunnerActivity extends BaseActivity {
             readOutput(process);
             connectChannels(vncSock, qmpSock);
         } catch (Exception e) {
-            log("reboot: process start failed: " + e.getClass().getSimpleName() + ": " + e.getMessage());
+            log("capsule: process start failed: " + e.getClass().getSimpleName() + ": " + e.getMessage());
             setStatus(STATUS_FAILED);
             inputBar.setVisibility(View.GONE);
             showFailedPanel(e.getMessage());
@@ -352,7 +352,7 @@ public class RunnerActivity extends BaseActivity {
             qmp = new QmpClient();
             while (System.currentTimeMillis() < deadline && process != null && process.isAlive()) {
                 if (qmpSock.exists() && qmp.connect(qmpSock.getAbsolutePath())) {
-                    log("reboot: QMP connected");
+                    log("capsule: QMP connected");
                     break;
                 }
                 sleep(300);
@@ -375,17 +375,17 @@ public class RunnerActivity extends BaseActivity {
                                 displayH = h;
                                 overlay.setVisibility(View.GONE);
                                 setStatus(STATUS_RUNNING);
-                                log("reboot: display connected " + w + "x" + h);
+                                log("capsule: display connected " + w + "x" + h);
                             }
 
                             @Override
                             public void onError(String message) {
-                                log("reboot: display error: " + message);
+                                log("capsule: display error: " + message);
                             }
 
                             @Override
                             public void onClosed() {
-                                log("reboot: display channel closed");
+                                log("capsule: display channel closed");
                             }
                         });
                         vnc = c;
@@ -393,7 +393,7 @@ public class RunnerActivity extends BaseActivity {
                         connected = true;
                         break;
                     } catch (IOException e) {
-                        log("reboot: display connect retry: " + e.getMessage());
+                        log("capsule: display connect retry: " + e.getMessage());
                     }
                 }
                 sleep(400);
@@ -401,7 +401,7 @@ public class RunnerActivity extends BaseActivity {
             final boolean ok = connected;
             main.post(() -> {
                 if (!ok && status == STATUS_PREPARING) {
-                    log("reboot: display channel did not come up, engine may still be booting");
+                    log("capsule: display channel did not come up, engine may still be booting");
                 }
                 refreshConsole();
             });
@@ -410,7 +410,7 @@ public class RunnerActivity extends BaseActivity {
 
     private void onProcessExit(int code) {
         boolean wasRunning = status == STATUS_PREPARING || status == STATUS_RUNNING;
-        log("reboot: engine exited with code " + code);
+        log("capsule: engine exited with code " + code);
         RuntimeState.setRunning(vm.id, false);
         if (vnc != null) vnc.close();
         if (qmp != null) qmp.close();
@@ -442,7 +442,7 @@ public class RunnerActivity extends BaseActivity {
     private void stopEngine(boolean finishAfter) {
         if (stopping) return;
         stopping = true;
-        log("reboot: stop requested");
+        log("capsule: stop requested");
         final Process p = process;
         new Thread(() -> {
             if (qmp != null) qmp.quit();
@@ -801,7 +801,7 @@ public class RunnerActivity extends BaseActivity {
             }
             ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             if (cm != null) {
-                cm.setPrimaryClip(ClipData.newPlainText("Reboot PC diagnosis", sb.toString()));
+                cm.setPrimaryClip(ClipData.newPlainText("Capsule PC diagnosis", sb.toString()));
                 Ui.toast(this, getString(R.string.common_copied));
             }
         });
@@ -845,7 +845,7 @@ public class RunnerActivity extends BaseActivity {
     // ---- console helpers --------------------------------------------------
 
     private void log(String line) {
-        android.util.Log.i("RebootPC", line);
+        android.util.Log.i("CapsulePC", line);
         LogStore.append(logFile, line);
         if (consoleVisible) main.post(this::refreshConsole);
     }
@@ -857,7 +857,7 @@ public class RunnerActivity extends BaseActivity {
     }
 
     private void append(String raw) {
-        android.util.Log.i("RebootPC", raw);
+        android.util.Log.i("CapsulePC", raw);
         LogStore.append(logFile, raw);
         if (consoleVisible) main.post(this::refreshConsole);
     }

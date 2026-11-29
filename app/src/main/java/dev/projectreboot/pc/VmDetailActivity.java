@@ -286,7 +286,7 @@ public class VmDetailActivity extends BaseActivity {
             i.addCategory(Intent.CATEGORY_OPENABLE);
             i.setType("text/plain");
             String safe = vm.name.replaceAll("[^A-Za-z0-9\\u4e00-\\u9fa5_-]", "_");
-            i.putExtra(Intent.EXTRA_TITLE, "reboot-log-" + safe + ".txt");
+            i.putExtra(Intent.EXTRA_TITLE, "capsule-log-" + safe + ".txt");
             startActivityForResult(i, REQ_EXPORT_LOG);
         } catch (Exception e) {
             Ui.toast(this, getString(R.string.passport_export_failed));
@@ -373,7 +373,7 @@ public class VmDetailActivity extends BaseActivity {
             i.addCategory(Intent.CATEGORY_OPENABLE);
             i.setType("application/json");
             String safe = vm.name.replaceAll("[^A-Za-z0-9\\u4e00-\\u9fa5_-]", "_");
-            i.putExtra(Intent.EXTRA_TITLE, "reboot-passport-" + safe + ".json");
+            i.putExtra(Intent.EXTRA_TITLE, "capsule-passport-" + safe + ".json");
             startActivityForResult(i, REQ_EXPORT);
         } catch (Exception e) {
             Ui.toast(this, getString(R.string.passport_export_failed));
