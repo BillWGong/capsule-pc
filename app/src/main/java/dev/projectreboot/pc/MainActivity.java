@@ -1,11 +1,8 @@
 package dev.projectreboot.pc;
 
 import android.graphics.Color;
-import android.graphics.Insets;
-import android.os.Build;
 import android.view.Gravity;
 import android.view.View;
-import android.view.WindowInsets;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -49,16 +46,13 @@ public class MainActivity extends BaseActivity {
         root.addView(nav, Ui.lp(Ui.MATCH, Ui.WRAP));
 
         setContentView(root);
-        if (Build.VERSION.SDK_INT >= 30) {
-            root.setOnApplyWindowInsetsListener((v, insets) -> {
-                Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                content.setPadding(0, i.top, 0, 0);
-                nav.setPadding(0, 0, 0, i.bottom);
-                v.setPadding(i.left, 0, i.right, 0);
-                return insets;
-            });
-            root.requestApplyInsets();
-        }
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            content.setPadding(0, insets.getSystemWindowInsetTop(), 0, 0);
+            nav.setPadding(0, 0, 0, insets.getSystemWindowInsetBottom());
+            v.setPadding(insets.getSystemWindowInsetLeft(), 0, insets.getSystemWindowInsetRight(), 0);
+            return insets;
+        });
+        root.requestApplyInsets();
         showTab(tab);
     }
 
@@ -133,12 +127,9 @@ public class MainActivity extends BaseActivity {
             root.removeView(nav);
             nav = buildNav();
             root.addView(nav, idx, Ui.lp(Ui.MATCH, Ui.WRAP));
-            if (Build.VERSION.SDK_INT >= 30) {
-                WindowInsets insets = root.getRootWindowInsets();
-                if (insets != null) {
-                    Insets i = insets.getInsets(WindowInsets.Type.systemBars());
-                    nav.setPadding(0, 0, 0, i.bottom);
-                }
+            android.view.WindowInsets insets = root.getRootWindowInsets();
+            if (insets != null) {
+                nav.setPadding(0, 0, 0, insets.getSystemWindowInsetBottom());
             }
         }
     }

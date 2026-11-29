@@ -5,7 +5,7 @@ Build date: 2026-11-29 (Asia/Shanghai).
 ## State
 
 - App compiles and signs: `dist/reboot-pc-0.1.0-alpha.apk`.
-- APK SHA-256: `b18ddd527f3fc25b81dcf12479a0ec81b106a60a9d24cb3f5f492c01bb370b3f`.
+- APK SHA-256: `367c0fe8911e6be0d4fbede6fa94d3635a94047c6c21e14f456d82630e0a531f`.
 - Tests: 66 passed, 0 failed.
 - APK structural checks: `aapt2 dump badging`, `dexdump` (171 classes), `apksigner verify` (v2/v3), zero permissions.
 - Real-device launch: not performed (no ADB device).

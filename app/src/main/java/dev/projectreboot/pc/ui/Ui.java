@@ -354,14 +354,8 @@ public final class Ui {
     }
 
     public static int systemBottomInset(Activity a) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            WindowInsets insets = a.getWindow().getDecorView().getRootWindowInsets();
-            if (insets != null) {
-                Insets i = insets.getInsets(WindowInsets.Type.systemBars());
-                return i.bottom;
-            }
-        }
-        return 0;
+        android.view.WindowInsets insets = a.getWindow().getDecorView().getRootWindowInsets();
+        return insets == null ? 0 : insets.getSystemWindowInsetBottom();
     }
 
     public static void smoothScrollTo(ScrollView sv, View target) {

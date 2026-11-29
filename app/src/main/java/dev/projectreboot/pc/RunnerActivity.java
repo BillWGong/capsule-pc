@@ -5,7 +5,6 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Color;
-import android.graphics.Insets;
 import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
@@ -14,7 +13,6 @@ import android.os.Looper;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
-import android.view.WindowInsets;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.FrameLayout;
@@ -178,17 +176,15 @@ public class RunnerActivity extends BaseActivity {
         root.addView(inputBar, Ui.lp(Ui.MATCH, Ui.WRAP));
 
         setContentView(root);
-        if (Build.VERSION.SDK_INT >= 30) {
-            root.setOnApplyWindowInsetsListener((v, insets) -> {
-                Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-                top.setPadding(Ui.dp(this, 10) + i.left, Ui.dp(this, 8) + i.top,
-                        Ui.dp(this, 10) + i.right, Ui.dp(this, 8));
-                inputBar.setPadding(0, 0, 0, i.bottom);
-                v.setPadding(0, 0, 0, 0);
-                return insets;
-            });
-            root.requestApplyInsets();
-        }
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            top.setPadding(Ui.dp(this, 10) + insets.getSystemWindowInsetLeft(),
+                    Ui.dp(this, 8) + insets.getSystemWindowInsetTop(),
+                    Ui.dp(this, 10) + insets.getSystemWindowInsetRight(), Ui.dp(this, 8));
+            inputBar.setPadding(0, 0, 0, insets.getSystemWindowInsetBottom());
+            consolePanel.setPadding(0, 0, 0, insets.getSystemWindowInsetBottom());
+            return insets;
+        });
+        root.requestApplyInsets();
     }
 
     private LinearLayout buildInputBar() {

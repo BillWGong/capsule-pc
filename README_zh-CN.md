@@ -51,7 +51,7 @@ KANG 曾让普通用户不必手写 QEMU 参数就能在手机上跑 PC。如今
 APK：`dist/reboot-pc-0.1.0-alpha.apk`
 
 ```text
-SHA-256 b18ddd527f3fc25b81dcf12479a0ec81b106a60a9d24cb3f5f492c01bb370b3f
+SHA-256 367c0fe8911e6be0d4fbede6fa94d3635a94047c6c21e14f456d82630e0a531f
 ```
 
 使用本地调试密钥签名（v2/v3），安装时需允许未知来源。应用不申请任何权限。
