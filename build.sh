@@ -58,6 +58,7 @@ echo "[2/7] aapt2 link"
   --version-code 1 \
   --version-name 0.1.0-alpha \
   --auto-add-overlay \
+  -A app/src/main/assets \
   "$BUILD/res.zip"
 
 echo "[3/7] javac"
@@ -95,7 +96,13 @@ echo "[6/7] package + align"
 cp "$BUILD/base.apk" "$BUILD/unsigned.apk"
 (cd "$DEX" && zip -q -u "$BUILD/unsigned.apk" classes.dex)
 if compgen -G "native/libs/*/lib*.so" > /dev/null; then
-  (cd "$ROOT" && zip -q -u "$BUILD/unsigned.apk" native/libs/*/lib*.so -x '*.DS_Store')
+  mkdir -p "$BUILD/apklib/lib"
+  for abi_dir in native/libs/*/; do
+    abi="$(basename "$abi_dir")"
+    mkdir -p "$BUILD/apklib/lib/$abi"
+    cp "$abi_dir"lib*.so "$BUILD/apklib/lib/$abi/"
+  done
+  (cd "$BUILD/apklib" && zip -q -u "$BUILD/unsigned.apk" lib/*/*.so)
 fi
 "$BT/zipalign" -f -p 4 "$BUILD/unsigned.apk" "$BUILD/aligned.apk"
 

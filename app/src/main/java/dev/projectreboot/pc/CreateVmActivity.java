@@ -817,9 +817,12 @@ public class CreateVmActivity extends BaseActivity {
         long diskBytes = diskGb * 1024L * 1024L * 1024L;
         long free = SmartVm.freeBytes(this);
         boolean needDisk = editing == null || !store.diskFile(editing).exists();
-        if (needDisk && free < diskBytes + 256L * 1024 * 1024) {
+        if (needDisk && free < 256L * 1024 * 1024) {
             Ui.toast(this, getString(R.string.create_error_space));
             return;
+        }
+        if (free < diskBytes) {
+            Ui.toast(this, getString(R.string.warn_sparse_storage));
         }
 
         Vm vm = editing == null ? new Vm() : editing.copy();

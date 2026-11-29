@@ -4,11 +4,11 @@
 
 An independent, open-source PC emulator for Android. Reboot PC is inspired by the product idea of the early KANG virtual machine (2017–2018) but shares no code, branding, icons, or proprietary assets with it.
 
-> **Alpha 0.1.0 honesty statement**
+> **Alpha 0.1.0 status**
 >
-> This APK is a working Android application with real VM management, real disk/image handling, a real SmartVM configuration engine, a real QEMU integration layer (process launch, QMP control, VNC display client, log parsing), and a real VM Doctor.
+> This APK bundles a real QEMU 11.1.3 arm64 engine (Termux build) with SeaBIOS, VGA BIOS, and QEMU keymaps. On a REDMI Turbo 4 Pro (Android 17, arm64) the app launched, created a sparse virtual disk, started QEMU/TCG, connected QMP and the built-in VNC client, and reached SeaBIOS. The blank disk correctly reported `No bootable device`.
 >
-> **It does not bundle a QEMU native engine in this build.** The build environment for this alpha had no Android NDK and no network access, so an ARM64 QEMU binary could not be produced or legally fetched and verified. Windows XP/7/10 are configuration presets, **not** verified working guests. No screenshot, log, or boot result in this repository is simulated.
+> **Windows XP / 7 / 10 boot is not verified yet.** No Windows installation ISO was used in this session. The presets are configuration only. No screenshot, log, or boot result in this repository is simulated.
 
 ## What works today
 
@@ -26,7 +26,9 @@ An independent, open-source PC emulator for Android. Reboot PC is inspired by th
 | QMP lifecycle control over app-private unix socket | Implemented, unverified without an engine |
 | RFB/VNC 3.8 display client + trackpad/direct touch + keyboard | Implemented, unverified without an engine |
 | VM Doctor local log diagnosis | Implemented |
-| Bundled QEMU engine | **Not included in this build** |
+| Bundled QEMU engine (11.1.3, arm64) | **Included** |
+| SeaBIOS boot + QMP/VNC display on a real device | Verified on REDMI Turbo 4 Pro |
+| Browser links to official image download pages | Implemented |
 | Windows XP / 7 / 10 boot verification | **Not verified** |
 | Snapshots, shared folders, system downloads, DeviceDB | Not implemented (see roadmap) |
 
@@ -39,10 +41,10 @@ No root. No Termux requirement. No account. No ads or trackers. No telemetry. Gu
 ## How it is built
 
 - Kotlin/Compose were the preferred stack, but this environment had no Gradle dependency cache and no network, so the alpha uses **Java 17 + framework Views** and a self-contained build (`aapt2`, `javac`, `d8`, `apksigner`). The product layer is independent of that choice.
-- Emulator engine: QEMU x86_64 TCG (MTTCG), expected as `lib/arm64-v8a/libqemu-system-x86_64.so`. The runner builds a real argument vector and starts it; if the library is absent it reports exactly what it checked and refuses to pretend.
+- Emulator engine: QEMU 11.1.3 x86_64 TCG (MTTCG), built for arm64 by the Termux project and bundled as `lib/arm64-v8a/libqemu-system-x86_64.so` together with its 68 runtime dependencies. SeaBIOS, VGA BIOS, and keymaps are extracted from assets on first use. See `native/ENGINE_PROVENANCE.md` for versions, checksums, modifications, and license/source offers.
 - Display: QEMU `-vnc unix:...` + a built-in RFB 3.8 client. Input uses the VNC pointer/key messages and `usb-tablet` absolute coordinates.
 - Control: QMP at `filesDir/run/<vm>.qmp`, VNC at `filesDir/run/<vm>.vnc`. Both are unix sockets, never TCP.
-- Storage: app-private files; images are copied through the Storage Access Framework. No storage permission is requested.
+- Storage: app-private files; images are copied through the Storage Access Framework. No storage permission is requested. Virtual disks are sparse, so a 4 GB disk can be created with roughly 256 MB free; guest writes consume space as they happen.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [BUILD.md](BUILD.md).
 
@@ -51,7 +53,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [BUILD.md](BUILD.md).
 APK: `dist/reboot-pc-0.1.0-alpha.apk`
 
 ```text
-SHA-256 367c0fe8911e6be0d4fbede6fa94d3635a94047c6c21e14f456d82630e0a531f
+SHA-256 1000e8119a54989669f02af59d3796d6c9471281fb381a4e889d69c3a0150445
 ```
 
 Signed with a local debug key (v2/v3). Enable installation from unknown sources. The app requests no permissions.
@@ -69,13 +71,20 @@ The script compiles resources, runs 66 plain-JVM tests, dexes, aligns, signs, an
 
 ## Verified on hardware
 
-**Not yet.** No ADB device and no emulator system image were available in the build environment. The APK was verified structurally (`aapt2 dump badging`, `dexdump`, `apksigner verify`) but has not been launched on a physical device. This is a release blocker for claiming emulator compatibility, not for the management features.
+Tested on a REDMI Turbo 4 Pro (25053RT47C, Android 17 / SDK 37, arm64-v8a, 12 GB free storage, no root):
 
-The intended primary test target is a REDMI Turbo 4 Pro (Android 17, HyperOS 4), arm64-v8a, no root.
+- APK installs and launches; no permissions requested.
+- VM creation writes a real sparse raw disk and persists configuration.
+- QEMU 11.1.3 starts from the APK native library directory, loads SeaBIOS and the VGA ROM, opens QMP and VNC unix sockets.
+- The built-in VNC client connects and renders SeaBIOS at 720×400; the runner status shows running.
+- Blank disk output: `Boot failed: not a bootable disk` / `No bootable device.` (expected).
+- Engine exit and log capture work; VM Doctor reads the real log.
+
+Not yet verified: booting Windows XP/7/10 or any guest OS from an imported ISO. That requires a Windows ISO you legally own (or a free system such as FreeDOS, ReactOS, KolibriOS, Alpine, or TinyCore). The System Center now links to official download pages.
 
 ## Roadmap
 
-1. Package a reproducible arm64 QEMU/TCG engine and SeaBIOS, then boot Windows XP end-to-end.
+1. Boot Windows XP end-to-end with a legally owned ISO and publish the real log and screen recording.
 2. Verify Windows 7 and Windows 10 configurations on real hardware; only then mark them verified.
 3. Snapshots, shared folders, performance counters, and resumable open-system downloads.
 4. Community DeviceDB fed exclusively by real test records.
@@ -83,6 +92,6 @@ The intended primary test target is a REDMI Turbo 4 Pro (Android 17, HyperOS 4),
 
 ## Independence and licenses
 
-Reboot PC is licensed under Apache-2.0. QEMU is GPL-2.0 and is **not** distributed in this build. Material icon paths are Apache-2.0. See [THIRD_PARTY.md](THIRD_PARTY.md) and [LICENSE](LICENSE).
+Reboot PC is licensed under Apache-2.0. The bundle includes QEMU 11.1.3 (GPL-2.0) and its runtime libraries from the Termux project; corresponding source and license information are listed in [THIRD_PARTY.md](THIRD_PARTY.md) and [native/ENGINE_PROVENANCE.md](native/ENGINE_PROVENANCE.md). Material icon paths are Apache-2.0.
 
 This project does not distribute Windows images, activation tools, or product keys. Use installation media you legally own.

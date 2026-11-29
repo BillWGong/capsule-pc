@@ -53,32 +53,22 @@ Tests cover:
 - RFB pixel format, pointer, key, and framebuffer request framing;
 - formatting helpers.
 
-They are deterministic and do not require an Android device. They do **not** prove that QEMU boots a guest.
+They are deterministic and do not require an Android device. They do **not** prove that a guest OS boots.
 
-## Packaging the engine (next milestone)
+## Bundled engine
 
-The runner expects an executable QEMU x86_64 system emulator at:
+`native/libs/arm64-v8a/` contains QEMU 11.1.3 built by the Termux project for aarch64 and its 68 runtime libraries, plus `libc++_shared.so` from the Termux NDK package. `build.sh` copies these into `lib/arm64-v8a/` in the APK. Android installs them under `ApplicationInfo.nativeLibraryDir`, the only location from which Android 10+ permits executing a bundled binary.
 
-```
-lib/arm64-v8a/libqemu-system-x86_64.so
-```
+`app/src/main/assets/engine/` contains the matching SeaBIOS (`bios-256k.bin`, `bios.bin`), VGA BIOS, `kvmvapic.bin`, and QEMU keymaps. `EngineAssets` extracts them to `filesDir/engine`; the runner passes that path via `-L`.
 
-In the APK this is loaded from `ApplicationInfo.nativeLibraryDir`. Android 10+ forbids executing binaries from writable app data, so the engine must be packaged as a native library from the start.
+The runner sets `LD_LIBRARY_PATH` to the native library directory so the linker can resolve the bundled dependencies. QEMU opens its VNC and QMP endpoints on unix sockets in `filesDir/run`.
 
-Contract used by the app:
-
-- QEMU system x86_64 binary with TCG and MTTCG support;
-- SeaBIOS available through `-L <filesDir>/engine` or built-in;
-- VNC server supporting unix sockets (`-vnc unix:path`);
-- QMP over unix sockets (`-qmp unix:path,server=on,wait=off`);
-- standard VGA device;
-- no KVM expectation. This is pure software emulation.
-
-`native/README.md` records the integration contract. A reproducible engine build (NDK + pinned QEMU source + license notices) is the next milestone. It was **not** built for 0.1.0-alpha because the build environment had neither an NDK nor network access, and downloading unverified third-party binaries would violate the project's security rules.
+See `native/ENGINE_PROVENANCE.md` for exact package versions, SHA-256 values, the SONAME patch applied at packaging time, and GPL source offers.
 
 ## Reproducibility notes
 
 - `aapt2`, `d8`, `zipalign`, `apksigner` versions are pinned to build-tools 35.0.0 when present.
 - Java sources target 17.
 - The APK is signed with a locally generated debug key; the key is not part of the repository.
-- Future releases will pin the engine source commit and publish its SHA-256.
+- Engine packages are pinned to Termux QEMU 11.1.3 / ndk-multilib 30. Rebuilding with different Termux versions requires re-running the ELF dependency closure and SONAME patch, and re-verifying boot.
+- Future releases will publish the engine's SHA-256 and corresponding source archive alongside the APK.

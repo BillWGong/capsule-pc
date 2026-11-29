@@ -4,11 +4,11 @@
 
 一个独立的开源 Android PC 模拟器。产品理念受 2017—2018 年的 KANG 虚拟机启发，但不包含 KANG 的任何代码、品牌、图标或专有资源。
 
-> **Alpha 0.1.0 真实性说明**
+> **Alpha 0.1.0 状态**
 >
-> 这个 APK 是一个可运行的 Android 应用，包含真实的虚拟机管理、磁盘与镜像处理、SmartVM 配置引擎、QEMU 集成层（进程启动、QMP 控制、VNC 显示客户端、日志解析）以及本地 VM Doctor。
+> 这个 APK 已内置真实的 QEMU 11.1.3 arm64 引擎（Termux 构建），包含 SeaBIOS、VGA BIOS 与 QEMU 键位表。在 REDMI Turbo 4 Pro（Android 17，arm64）上，应用成功启动、创建稀疏虚拟磁盘、启动 QEMU/TCG、连接 QMP 和内置 VNC 客户端，并进入 SeaBIOS。空磁盘正确提示 `No bootable device`。
 >
-> **本次构建没有打包 QEMU 原生引擎。** 构建环境没有 Android NDK，也没有网络，无法生成或合法获取并验证 ARM64 QEMU 二进制。Windows XP / 7 / 10 是配置预设，**不是**已验证可启动的客户机。仓库中没有任何伪造的截图、日志或启动结果。
+> **Windows XP / 7 / 10 的启动尚未验证。** 本次没有使用 Windows 安装 ISO。系统预设只是配置，不代表已兼容。仓库中没有任何伪造的截图、日志或启动结果。
 
 ## 已实现
 
@@ -26,7 +26,9 @@
 | QMP 生命周期控制（应用私有 unix socket） | 已实现，无引擎未验证 |
 | RFB/VNC 3.8 显示 + 触控板/直接触控 + 键盘 | 已实现，无引擎未验证 |
 | VM Doctor 本地日志诊断 | 已实现 |
-| 随包 QEMU 引擎 | **本次构建未包含** |
+| 内置 QEMU 引擎（11.1.3，arm64） | **已包含** |
+| 真机 SeaBIOS 启动 + QMP/VNC 显示 | 已在 REDMI Turbo 4 Pro 验证 |
+| 浏览器官方镜像下载入口 | 已实现 |
 | Windows XP / 7 / 10 启动验证 | **未验证** |
 | 快照、共享目录、系统下载、DeviceDB | 未实现（见路线图） |
 
@@ -39,10 +41,10 @@ KANG 曾让普通用户不必手写 QEMU 参数就能在手机上跑 PC。如今
 ## 技术实现
 
 - 首选技术栈是 Kotlin + Compose，但当前构建环境没有 Gradle 依赖缓存与网络，因此 Alpha 使用 **Java 17 + 框架 View**，构建脚本只依赖 `aapt2`、`javac`、`d8`、`apksigner`。产品层不依赖这一选择。
-- 引擎：QEMU x86_64 TCG（MTTCG），约定放在 `lib/arm64-v8a/libqemu-system-x86_64.so`。运行器会构建真实参数并启动；引擎缺失时会如实列出检查过的路径并拒绝伪造运行。
+- 引擎：QEMU 11.1.3 x86_64 TCG（MTTCG），由 Termux 项目构建，随 APK 打包为 `lib/arm64-v8a/libqemu-system-x86_64.so`，并包含 68 个运行时依赖。SeaBIOS、VGA BIOS 与键位表在首次使用时从 assets 解压。版本、校验和、修改内容与许可证见 `native/ENGINE_PROVENANCE.md`。
 - 显示：QEMU `-vnc unix:...` + 内置 RFB 3.8 客户端。输入使用 VNC 指针/键盘消息与 `usb-tablet` 绝对坐标。
 - 控制：QMP 位于 `filesDir/run/<vm>.qmp`，VNC 位于 `filesDir/run/<vm>.vnc`，均为 unix socket。
-- 存储：应用私有目录；镜像通过 SAF 复制。不申请存储权限。
+- 存储：应用私有目录；镜像通过 SAF 复制。不申请存储权限。虚拟磁盘为稀疏文件，因此 4 GB 磁盘只需约 256 MB 空闲即可创建，客户机写入时再实际占用空间。
 
 详见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 与 [BUILD.md](BUILD.md)。
 
@@ -51,7 +53,7 @@ KANG 曾让普通用户不必手写 QEMU 参数就能在手机上跑 PC。如今
 APK：`dist/reboot-pc-0.1.0-alpha.apk`
 
 ```text
-SHA-256 367c0fe8911e6be0d4fbede6fa94d3635a94047c6c21e14f456d82630e0a531f
+SHA-256 1000e8119a54989669f02af59d3796d6c9471281fb381a4e889d69c3a0150445
 ```
 
 使用本地调试密钥签名（v2/v3），安装时需允许未知来源。应用不申请任何权限。
@@ -69,20 +71,27 @@ export ANDROID_HOME=/path/to/android-sdk
 
 ## 真机验证
 
-**尚未进行。** 构建环境没有可用的 ADB 设备，也没有模拟器系统镜像。APK 通过了结构验证（`aapt2 dump badging`、`dexdump`、`apksigner verify`），但尚未在实体设备上启动。这是“宣称可运行 Windows”的阻塞项，不影响管理功能的真实性。
+在 REDMI Turbo 4 Pro（25053RT47C，Android 17 / SDK 37，arm64-v8a，清理后 12 GB 空闲，无 Root）上实测：
 
-首要测试目标是 REDMI Turbo 4 Pro（Android 17 / HyperOS 4，arm64-v8a，无 Root）。
+- APK 可安装、可启动，未申请任何权限。
+- 创建虚拟机时真实写入稀疏 raw 磁盘，配置可持久化。
+- QEMU 11.1.3 从 APK 原生库目录启动，成功加载 SeaBIOS 与 VGA ROM，打开 QMP 与 VNC unix socket。
+- 内置 VNC 客户端连接成功，渲染 720×400 的 SeaBIOS 画面，运行状态显示“运行中”。
+- 空磁盘输出：`Boot failed: not a bootable disk` / `No bootable device.`（符合预期）。
+- 引擎退出码与日志采集正常，VM Doctor 读取真实日志。
+
+尚未验证：从导入的 ISO 启动 Windows XP / 7 / 10 或其他客户机系统。需要使用你合法拥有的 Windows ISO，或 FreeDOS、ReactOS、KolibriOS、Alpine、TinyCore 等免费系统。系统中心已提供官方下载页的浏览器入口。
 
 ## 路线图
 
-1. 打包可复现的 arm64 QEMU/TCG 引擎与 SeaBIOS，端到端启动 Windows XP。
-2. 在真机验证 Windows 7 与 Windows 10，验证通过后才标记为兼容。
+1. 使用合法拥有的 ISO 端到端启动 Windows XP，并公开真实日志与录屏。
+2. 在真机验证 Windows 7 与 Windows 10，通过后才标记兼容。
 3. 快照、共享目录、性能统计、可断点续传的开源系统下载。
 4. 只接受真实测试记录的社区 DeviceDB。
 5. 正式签名、可复现构建、源码分发。
 
 ## 独立性与许可证
 
-应用代码使用 Apache-2.0。QEMU 使用 GPL-2.0，本次构建**未分发** QEMU 二进制。Material 图标路径为 Apache-2.0。详见 [THIRD_PARTY.md](THIRD_PARTY.md) 与 [LICENSE](LICENSE)。
+应用代码使用 Apache-2.0。APK 包含 QEMU 11.1.3（GPL-2.0）及来自 Termux 项目的运行时库；对应源码与许可证信息见 [THIRD_PARTY.md](THIRD_PARTY.md) 与 [native/ENGINE_PROVENANCE.md](native/ENGINE_PROVENANCE.md)。Material 图标路径为 Apache-2.0。
 
 本项目不分发 Windows 镜像、激活工具或产品密钥。请使用你合法拥有的安装介质。

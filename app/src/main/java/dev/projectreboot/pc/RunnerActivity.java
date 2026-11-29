@@ -302,6 +302,8 @@ public class RunnerActivity extends BaseActivity {
             pb.redirectErrorStream(true);
             pb.environment().put("TMPDIR", getCacheDir().getAbsolutePath());
             pb.environment().put("HOME", getFilesDir().getAbsolutePath());
+            pb.environment().put("LD_LIBRARY_PATH", getApplicationInfo().nativeLibraryDir
+                    + ":" + new File(getFilesDir(), "engine").getAbsolutePath());
             process = pb.start();
             RuntimeState.setRunning(vm.id, true);
             startedAt = System.currentTimeMillis();
@@ -843,6 +845,7 @@ public class RunnerActivity extends BaseActivity {
     // ---- console helpers --------------------------------------------------
 
     private void log(String line) {
+        android.util.Log.i("RebootPC", line);
         LogStore.append(logFile, line);
         if (consoleVisible) main.post(this::refreshConsole);
     }
@@ -854,6 +857,7 @@ public class RunnerActivity extends BaseActivity {
     }
 
     private void append(String raw) {
+        android.util.Log.i("RebootPC", raw);
         LogStore.append(logFile, raw);
         if (consoleVisible) main.post(this::refreshConsole);
     }

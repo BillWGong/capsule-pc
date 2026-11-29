@@ -4,29 +4,32 @@ Build date: 2026-11-29 (Asia/Shanghai).
 
 ## State
 
-- App compiles and signs: `dist/reboot-pc-0.1.0-alpha.apk`.
-- APK SHA-256: `367c0fe8911e6be0d4fbede6fa94d3635a94047c6c21e14f456d82630e0a531f`.
+- App compiles and signs: `dist/reboot-pc-0.1.0-alpha.apk` (22 MB with engine).
+- APK SHA-256: `1000e8119a54989669f02af59d3796d6c9471281fb381a4e889d69c3a0150445`.
 - Tests: 66 passed, 0 failed.
-- APK structural checks: `aapt2 dump badging`, `dexdump` (171 classes), `apksigner verify` (v2/v3), zero permissions.
-- Real-device launch: not performed (no ADB device).
-- Engine boot: not performed (no engine binary).
+- Real device (REDMI Turbo 4 Pro, Android 17, arm64): install, launch, VM creation, QEMU 11.1.3 + SeaBIOS, QMP and VNC connected, display 720x400, blank disk reports "No bootable device". No crash.
+- Guest OS boot from ISO: not yet tested.
+- Windows XP / 7 / 10: configurations only, unverified.
 
-## Environment findings
+## Engine
 
-- SDK: a local Android SDK installation (platform 35, build-tools 35.0.0); absolute path omitted.
-- No NDK, no emulator/system image, no Gradle cache, DNS blocked.
-- adb present but `adb devices` empty.
+- QEMU 11.1.3 from Termux (Tsinghua mirror), 68 dependency libraries resolved by ELF closure.
+- `libc++_shared.so` from Termux ndk-multilib 30.
+- BIOS + VGA ROM + keymaps from the matching qemu-common 11.1.3 package.
+- SONAME/DT_NEEDED patched to unversioned names for Android APK extraction; `LD_LIBRARY_PATH` set to nativeLibraryDir.
+- Provenance and source offers: `native/ENGINE_PROVENANCE.md`.
 
 ## Decisions
 
 - Java 17 + framework Views, offline `build.sh`; no Gradle/AndroidX because dependencies cannot be resolved offline.
-- Engine is expected as `lib/arm64-v8a/libqemu-system-x86_64.so`; Android 10+ W^X prevents exec from app data.
+- Engine is packaged as `lib/arm64-v8a/libqemu-system-x86_64.so`; Android 10+ W^X prevents exec from app data.
 - Unix-socket VNC/QMP only; no network permission.
-- No fake engine output, no fake Windows UI. Missing engine is a first-class state.
+- Sparse disks require only 256 MB free at creation; guest writes consume space later.
+- No fake engine output, no fake Windows UI. Missing engine remains a first-class state.
 
 ## Next session
 
-1. Install NDK r26+ and build/pin QEMU x86_64 TCG for arm64-v8a, with SeaBIOS; package via `native/libs/arm64-v8a/`.
-2. Run `./build.sh`, install on REDMI Turbo 4 Pro, boot Windows XP ISO, record log and screen.
-3. Fix VNC unix / BIOS / CPU defaults from the real log.
-4. Add snapshot and shared-folder work only after XP boots.
+1. Import a legally owned Windows XP ISO and boot it end-to-end; record log and screen.
+2. Fix any VNC/input issues found on hardware.
+3. Verify Windows 7 / 10 only after real boots.
+4. Add snapshot and shared-folder work.

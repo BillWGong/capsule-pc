@@ -1,34 +1,34 @@
-# Engine integration contract
+# Engine packaging
 
-0.1.0-alpha ships **without** an engine. This directory is the packaging point for a future, reproducible build.
+0.1.0-alpha **ships with** QEMU 11.1.3 for arm64 and its runtime libraries. See `ENGINE_PROVENANCE.md` for versions, checksums, modifications, and licenses.
 
-## Expected artifact
+## Layout
 
 ```
-native/libs/arm64-v8a/libqemu-system-x86_64.so
+native/libs/arm64-v8a/libqemu-system-x86_64.so   QEMU executable (patched sonames)
+native/libs/arm64-v8a/lib*.so                   68 runtime libraries
+app/src/main/assets/engine/                     SeaBIOS, VGA BIOS, keymaps
 ```
 
-`build.sh` copies `native/libs/*/lib*.so` into the APK. Android installs it under `ApplicationInfo.nativeLibraryDir`, which is the only location from which Android 10+ permits executing a bundled binary.
+`build.sh` copies `native/libs/*/lib*.so` into `lib/<abi>/` inside the APK, which Android installs under `ApplicationInfo.nativeLibraryDir`.
 
 ## Required capabilities
 
 - QEMU system emulator for x86 / x86_64 guests with TCG and MTTCG.
-- VNC server that accepts unix sockets: `-vnc unix:/path`.
+- VNC server over unix sockets: `-vnc unix:/path`.
 - QMP over unix sockets: `-qmp unix:/path,server=on,wait=off`.
 - Standard VGA (`-vga std`).
-- SeaBIOS discoverable via `-L <dir>` or built in.
+- SeaBIOS discoverable via `-L <dir>`.
 - USB tablet support for absolute pointer input.
 
-## App side
+## Packaging notes
 
-`EngineManager` checks:
-
-1. `nativeLibraryDir/libqemu-system-x86_64.so`
-2. `filesDir/engine/libqemu-system-x86_64.so`
-3. `filesDir/engine/qemu-system-x86_64`
-
-Only an existing executable is accepted. If none exists, the runner writes the real paths and ABI to the VM log and refuses to boot. Never add a placeholder binary.
+- Android 10+ only permits executing binaries from `nativeLibraryDir`; do not move the engine to app data.
+- All `DT_NEEDED` libraries must either be system libraries or be packaged in the same directory with names ending in `.so`.
+- The runner sets `LD_LIBRARY_PATH` to the native library directory before `exec`.
+- Any engine update requires re-running the ELF dependency closure, re-patching sonames, and a real boot test.
 
 ## Licensing
 
-QEMU is GPL-2.0. A distributed engine requires the corresponding source and license notice. Record the pinned commit, patches, and build flags in `THIRD_PARTY.md`.
+QEMU is GPL-2.0. The bundled engine includes GPL/LGPL components. Source offers and exact provenance are in `ENGINE_PROVENANCE.md` and `../THIRD_PARTY.md`.
+

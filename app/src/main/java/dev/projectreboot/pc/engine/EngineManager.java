@@ -35,6 +35,10 @@ public final class EngineManager {
     }
 
     public static Status probe(Context c) {
+        try {
+            EngineAssets.ensure(c);
+        } catch (Exception ignored) {
+        }
         String abi = Build.SUPPORTED_ABIS.length > 0 ? Build.SUPPORTED_ABIS[0] : "unknown";
         List<String> candidates = new ArrayList<>();
         candidates.add(new File(c.getApplicationInfo().nativeLibraryDir, ENGINE_LIB).getAbsolutePath());

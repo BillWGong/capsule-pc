@@ -65,6 +65,20 @@
     <string name="system_import">Import my image</string>
     <string name="system_legal_title">About system images</string>
     <string name="system_legal_body">This app does not distribute Windows images, activation tools, or product keys. Use installation media you legally own. Freely redistributable systems may get verified one-tap downloads in a future release.</string>
+    <string name="system_images_title">Download images</string>
+    <string name="system_images_desc">Opens the official download page in your browser. Download the ISO, then import it when creating a machine. The app hosts no images.</string>
+    <string name="system_image_freedos">FreeDOS</string>
+    <string name="system_image_freedos_desc">Free, open-source DOS. A small and fast test guest.</string>
+    <string name="system_image_reactos">ReactOS</string>
+    <string name="system_image_reactos_desc">Open-source Windows-compatible system. Useful for XP-era software.</string>
+    <string name="system_image_windows_eval">Windows 10 Enterprise evaluation</string>
+    <string name="system_image_windows_eval_desc">Official Microsoft evaluation ISO. Requires acceptance of Microsoft terms.</string>
+    <string name="system_image_alpine">Alpine Linux</string>
+    <string name="system_image_alpine_desc">Small Linux distribution, good for verifying the engine.</string>
+    <string name="system_image_kolibri">KolibriOS</string>
+    <string name="system_image_kolibri_desc">Tiny, fast open-source system. Boots in seconds on modest hardware.</string>
+    <string name="system_image_legal">Windows XP and Windows 7 have no official free download. Use installation media you legally own.</string>
+    <string name="system_image_open">Open in browser</string>
 
     <string name="settings_title">Settings</string>
     <string name="settings_subtitle">Appearance, language, and runtime.</string>
@@ -154,7 +168,8 @@
     <string name="create_success">Computer created</string>
     <string name="create_failed">Creation failed</string>
     <string name="create_error_name">Enter a name</string>
-    <string name="create_error_space">Not enough storage to create the virtual disk</string>
+    <string name="create_error_space">Storage is too low. At least 256 MB free is required.</string>
+    <string name="warn_sparse_storage">Free storage is below the virtual disk size. The disk is sparse, but guest writes may run out of space later.</string>
     <string name="create_error_disk">Could not create the virtual disk file</string>
     <string name="create_error_shrink">An existing virtual disk can grow but cannot shrink</string>
     <string name="runner_busy">Another virtual machine is already running. Stop it first.</string>

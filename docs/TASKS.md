@@ -14,19 +14,19 @@
 - [x] VM Doctor rules.
 - [x] Passport export/import.
 - [x] Chinese/English, light/dark, Material 3 visual language.
+- [x] QEMU 11.1.3 arm64 engine packaging with 68 libraries, SeaBIOS, VGA BIOS and keymaps.
+- [x] Real-device install, launch, VM creation, QEMU start, QMP/VNC connection, SeaBIOS 720x400.
 - [x] 66 JVM tests, APK signing and structural verification.
+- [x] Browser links to official system image downloads.
 
 ## Next
 
-- [ ] Build and pin an arm64 QEMU/TCG + SeaBIOS engine; package as `libqemu-system-x86_64.so`.
-- [ ] Boot Windows XP on a physical arm64 device; attach evidence to docs.
-- [ ] Validate QEMU `-vnc unix:` behaviour and BIOS discovery.
-- [ ] Real-device smoke test (REDMI Turbo 4 Pro target).
-- [ ] Snapshots, shared folders, performance counters.
+- [ ] Import a legally owned Windows XP ISO and boot it end-to-end; publish real evidence.
+- [ ] Validate QEMU input, VNC resizing and performance on hardware.
 - [ ] Verify Windows 7 and Windows 10 before marking compatible.
+- [ ] Snapshots, shared folders, performance counters.
 - [ ] Community DeviceDB with real records only.
 
 ## Blocked
 
-- Engine build: no NDK, no network. Unblock by installing NDK r26+ and fetching pinned QEMU source.
-- Boot verification: no ADB device or emulator image available.
+- Windows boot verification: no Windows installation ISO was used; presets remain unverified.

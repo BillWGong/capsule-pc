@@ -1,10 +1,28 @@
 # Third-party notices
 
-## QEMU
+## QEMU (bundled)
 
 - Project: https://www.qemu.org/
+- Version: 11.1.3
 - License: GPL-2.0
-- Status in 0.1.0-alpha: **not bundled**. No QEMU binary or source is distributed in this repository. The app contains an integration layer that expects a separately built engine. When the engine ships, its exact source commit, patches, and license text will be added here and in the APK notices.
+- Build used: Termux `qemu-system-x86-64-headless` 1:11.1.3 for aarch64, plus runtime libraries from the Termux package repository.
+- Modifications: the QEMU executable and its bundled libraries were renamed to unversioned `lib*.so` names, and their `DT_NEEDED` / `DT_SONAME` entries were patched in place so Android's package installer can extract and load them from `nativeLibraryDir`. No QEMU source code was modified.
+- Source offer: QEMU 11.1.3 source is available from https://download.qemu.org/ and https://gitlab.com/qemu-project/qemu. Termux packaging patches are available from https://github.com/termux/termux-packages. A written offer to provide the exact corresponding source on request is included in `native/ENGINE_PROVENANCE.md`.
+
+## SeaBIOS / VGA BIOS
+
+- SeaBIOS and `vgabios-stdvga.bin`, `kvmvapic.bin`, and QEMU keymaps are taken from the matching Termux `qemu-common` 1:11.1.3 package.
+- Licenses: SeaBIOS is LGPL-3.0 (with GPL-2.0 parts); VGA BIOS is LGPL-2.1; keymaps are GPL-2.0. See the QEMU source tree `pc-bios/` for details.
+- Source offer: same QEMU source URLs above.
+
+## libc++_shared.so
+
+- From Termux `ndk-multilib` 30, which packages the Android NDK sysroot.
+- License: Apache-2.0 with LLVM exceptions.
+
+## Other runtime libraries
+
+The bundle includes 68 shared libraries from Termux packages (glib, gnutls, nettle, libgcrypt dependencies, curl, SDL-adjacent audio libraries, spice, etc.). Each retains its upstream license. Package names, versions, and checksums are listed in `native/ENGINE_PROVENANCE.md`. Corresponding sources are available through the Termux package repository and upstream projects.
 
 ## Material Design icon paths
 

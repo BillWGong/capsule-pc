@@ -177,7 +177,7 @@ public class MainActivity extends BaseActivity {
                 Ui.toast(this, getString(R.string.passport_import_failed));
                 return;
             }
-            long need = imported.diskGb * 1024L * 1024L * 1024L + 256L * 1024 * 1024;
+            long need = 256L * 1024 * 1024;
             if (dev.projectreboot.pc.smart.SmartVm.freeBytes(this) < need) {
                 Ui.toast(this, getString(R.string.create_error_space));
                 return;

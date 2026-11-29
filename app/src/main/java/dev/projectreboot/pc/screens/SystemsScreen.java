@@ -50,7 +50,63 @@ public final class SystemsScreen {
         LinearLayout.LayoutParams legalLp = Ui.lp(Ui.MATCH, Ui.WRAP);
         legalLp.topMargin = Ui.dp(a, 20);
         root.addView(legal, legalLp);
+
+        LinearLayout links = Ui.card(a, t, 0);
+        LinearLayout linksHead = Ui.column(a);
+        Ui.pad(linksHead, 18, 16, 18, 8);
+        LinearLayout headRow = Ui.row(a);
+        headRow.addView(Ui.icon(a, R.drawable.ic_download, t.primary, 18));
+        TextView linksTitle = Ui.text(a, a.getString(R.string.system_images_title), 14, t.text, true);
+        LinearLayout.LayoutParams htlp = Ui.lp(0, Ui.WRAP, 1);
+        htlp.leftMargin = Ui.dp(a, 8);
+        headRow.addView(linksTitle, htlp);
+        linksHead.addView(headRow);
+        TextView linksDesc = Ui.text(a, a.getString(R.string.system_images_desc), 12, t.text2, false);
+        LinearLayout.LayoutParams ldlp = Ui.lp(Ui.MATCH, Ui.WRAP);
+        ldlp.topMargin = Ui.dp(a, 6);
+        linksHead.addView(linksDesc, ldlp);
+        links.addView(linksHead);
+        links.addView(Ui.divider(a, t));
+        addLink(a, links, t, R.string.system_image_freedos, R.string.system_image_freedos_desc,
+                "https://www.freedos.org/download/");
+        addLink(a, links, t, R.string.system_image_reactos, R.string.system_image_reactos_desc,
+                "https://reactos.org/download/");
+        addLink(a, links, t, R.string.system_image_windows_eval, R.string.system_image_windows_eval_desc,
+                "https://www.microsoft.com/en-us/evalcenter/download-windows-10-enterprise");
+        addLink(a, links, t, R.string.system_image_alpine, R.string.system_image_alpine_desc,
+                "https://alpinelinux.org/downloads/");
+        addLink(a, links, t, R.string.system_image_kolibri, R.string.system_image_kolibri_desc,
+                "https://kolibrios.org/en/download");
+        TextView legalNote = Ui.text(a, a.getString(R.string.system_image_legal), 11, t.text3, false);
+        Ui.pad(legalNote, 18, 10, 18, 16);
+        links.addView(legalNote);
+        LinearLayout.LayoutParams linkLp = Ui.lp(Ui.MATCH, Ui.WRAP);
+        linkLp.topMargin = Ui.dp(a, 16);
+        root.addView(links, linkLp);
         return scroll;
+    }
+
+    private static void addLink(MainActivity a, LinearLayout parent, Theme t, int titleRes,
+                                int descRes, String url) {
+        LinearLayout row = Ui.row(a);
+        Ui.pad(row, 18, 12, 16, 12);
+        row.setClickable(true);
+        row.setOnClickListener(v -> {
+            try {
+                android.content.Intent i = new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                        android.net.Uri.parse(url));
+                a.startActivity(i);
+            } catch (Exception e) {
+                Ui.toast(a, a.getString(R.string.toast_error));
+            }
+        });
+        LinearLayout texts = Ui.column(a);
+        texts.addView(Ui.text(a, a.getString(titleRes), 13.5f, t.text, true));
+        texts.addView(Ui.text(a, a.getString(descRes), 11, t.text3, false));
+        row.addView(texts, Ui.lp(0, Ui.WRAP, 1));
+        row.addView(Ui.icon(a, R.drawable.ic_open, t.text3, 17));
+        parent.addView(row);
+        parent.addView(Ui.divider(a, t));
     }
 
     private static View osCard(MainActivity a, Theme t, SystemCatalog.Os os) {

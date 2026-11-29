@@ -4,10 +4,11 @@
 
 ### Added
 
+- Bundled QEMU 11.1.3 arm64 engine with 68 runtime libraries, SeaBIOS, VGA BIOS, and keymaps.
 - Native Android app (Java 17, framework Views, Material 3 visual language).
 - VM management: create, edit, delete, sparse raw disks, JSON persistence.
 - Windows XP / 7 / 10 presets with minimum and recommended hardware.
-- System Center with legal image guidance and unverified compatibility labels.
+- System Center with legal image guidance and browser links to official download pages (FreeDOS, ReactOS, Windows evaluation, Alpine, KolibriOS).
 - SAF import for ISO / IMG / QCOW2 with SHA-256 and format detection.
 - SmartVM host-aware configuration with explanations and warnings.
 - QEMU integration layer: engine probing, argv builder, child process, log capture.
@@ -19,16 +20,21 @@
 - Simplified Chinese and English, light and dark themes. English is the default
   resource; Simplified Chinese is selected by locale or the in-app setting.
 - Tablet/foldable content width limit and safe-area handling.
+- Sparse-disk creation with a 256 MB minimum free-space requirement.
 - Offline build script with 66 plain-JVM tests, aligned and signed APK.
+
+### Verified
+
+- REDMI Turbo 4 Pro (Android 17, arm64-v8a): install, launch, VM creation, QEMU/TCG start, SeaBIOS 720x400 over VNC, QMP connection, blank-disk "No bootable device".
 
 ### Not included
 
-- QEMU native engine. No NDK and no network were available; no third-party binary was fetched.
-- Verified Windows boot. All systems remain unverified.
+- Verified Windows boot. Windows XP / 7 / 10 remain unverified; no Windows ISO was used.
 - Snapshots, shared folders, system downloads, DeviceDB, audio, guest networking.
 
 ### Known issues
 
-- APK has not been launched on a physical device.
-- VNC unix socket support and BIOS discovery depend on the future engine build.
+- Booting a guest OS from an imported ISO is not yet verified.
 - Windows 10 under TCG may be unusably slow on mobile hardware.
+- The engine bundle increases the APK to about 22 MB; installed size is larger.
+- QEMU and its library set are pinned to Termux 11.1.3; updates require re-verifying the ELF closure and boot.

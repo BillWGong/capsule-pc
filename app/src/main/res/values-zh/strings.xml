@@ -65,6 +65,20 @@
     <string name="system_import">导入我的镜像</string>
     <string name="system_legal_title">关于系统镜像</string>
     <string name="system_legal_body">本应用不分发 Windows 镜像、激活工具或产品密钥。请使用你合法拥有的安装介质。开源系统可以在未来版本中提供经过校验的一键下载。</string>
+    <string name="system_images_title">下载系统镜像</string>
+    <string name="system_images_desc">通过浏览器打开官方下载页。下载 ISO 后，在创建虚拟机时导入。应用本身不托管任何镜像。</string>
+    <string name="system_image_freedos">FreeDOS</string>
+    <string name="system_image_freedos_desc">自由开源的 DOS，体积小，是最快的引擎测试系统。</string>
+    <string name="system_image_reactos">ReactOS</string>
+    <string name="system_image_reactos_desc">开源的 Windows 兼容系统，适合运行 XP 时代的软件。</string>
+    <string name="system_image_windows_eval">Windows 10 企业版评估</string>
+    <string name="system_image_windows_eval_desc">微软官方评估版 ISO，需要接受微软的使用条款。</string>
+    <string name="system_image_alpine">Alpine Linux</string>
+    <string name="system_image_alpine_desc">体积很小的 Linux 发行版，适合验证引擎。</string>
+    <string name="system_image_kolibri">KolibriOS</string>
+    <string name="system_image_kolibri_desc">极小的开源系统，在普通硬件上也能几秒启动。</string>
+    <string name="system_image_legal">Windows XP 与 Windows 7 没有官方免费下载，请使用你合法拥有的安装介质。</string>
+    <string name="system_image_open">浏览器打开</string>
 
     <string name="settings_title">设置</string>
     <string name="settings_subtitle">外观、语言与运行环境。</string>
@@ -154,7 +168,8 @@
     <string name="create_success">虚拟机已创建</string>
     <string name="create_failed">创建失败</string>
     <string name="create_error_name">请输入名称</string>
-    <string name="create_error_space">存储空间不足，无法创建虚拟磁盘</string>
+    <string name="create_error_space">存储空间过低，至少需要 256 MB 空闲空间</string>
+    <string name="warn_sparse_storage">可用空间小于虚拟磁盘容量。磁盘是稀疏文件，但客户机写入增长后可能在运行中耗尽空间。</string>
     <string name="create_error_disk">无法创建虚拟磁盘文件</string>
     <string name="create_error_shrink">已有虚拟磁盘只能增大，不能缩小</string>
     <string name="runner_busy">已有另一台虚拟机在运行，请先停止它</string>

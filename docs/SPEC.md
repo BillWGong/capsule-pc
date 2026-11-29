@@ -11,20 +11,21 @@ A modern, offline-first Android PC emulator shell with a real engine integration
 - Windows XP / 7 / 10 presets with minimum/recommended specs.
 - ISO/IMG/QCOW2 import through SAF with SHA-256 and magic detection.
 - SmartVM recommendations from real RAM, cores, storage, ABI, Android version.
+- Bundled QEMU 11.1.3 arm64 engine, SeaBIOS/VGA BIOS, 68 runtime libraries.
 - QEMU argv, process launch, log capture, QMP and RFB/VNC clients.
 - Runner UI with trackpad/direct touch, click buttons, keyboard forwarding, console.
 - Local VM Doctor from real logs.
 - Chinese and English resources, light/dark themes.
 - VM Passport export/import without paths or image data.
+- Browser links to official system image download pages.
 - Rebuildable offline APK with 66 JVM tests.
 
 ## Explicitly not delivered
 
-- A bundled QEMU binary. The environment had no NDK and no network. No third-party binary was downloaded.
-- A verified Windows XP/7/10 boot. Presets are configuration only.
+- Verified Windows XP/7/10 boot. Presets are configuration only; no Windows ISO was used.
 - Snapshots, shared folders, downloadable system images, DeviceDB, audio, networking.
-- Real-device testing. No device was connected.
+- Verified boot of any guest OS from ISO (engine reaches SeaBIOS on real hardware).
 
 ## Acceptance
 
-The management product is usable. The runner is complete enough to execute a packaged engine but remains untested without one. Any claim of "runs Windows" is withheld until an end-to-end boot is recorded on hardware.
+The management product is usable. QEMU/TCG starts, SeaBIOS runs, and the display/control pipeline works on a real device. Any claim of "runs Windows" is withheld until an end-to-end boot is recorded on hardware.
