@@ -22,9 +22,9 @@ An independent, open-source PC emulator for Android. Reboot PC is inspired by th
 | ISO / IMG / QCOW2 import via SAF, SHA-256, format detection | Implemented |
 | SmartVM host-aware recommendations with explanations | Implemented |
 | VM Passport export and import (no paths, no image data) | Implemented |
-| QEMU argument builder, process launch, log capture | Implemented, unverified without an engine |
-| QMP lifecycle control over app-private unix socket | Implemented, unverified without an engine |
-| RFB/VNC 3.8 display client + trackpad/direct touch + keyboard | Implemented, unverified without an engine |
+| QEMU argument builder, process launch, log capture | Verified on device |
+| QMP lifecycle control over app-private unix socket | Verified on device |
+| RFB/VNC 3.8 display client + trackpad/direct touch + keyboard | Verified on device (SeaBIOS 720×400) |
 | VM Doctor local log diagnosis | Implemented |
 | Bundled QEMU engine (11.1.3, arm64) | **Included** |
 | SeaBIOS boot + QMP/VNC display on a real device | Verified on REDMI Turbo 4 Pro |
