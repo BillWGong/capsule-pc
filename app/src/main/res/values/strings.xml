@@ -241,6 +241,21 @@
     <string name="runner_input_tip">Trackpad: drag to move the pointer, tap for left click, two-finger tap for right click, two-finger vertical drag to scroll.</string>
     <string name="runner_fullscreen">Fullscreen</string>
     <string name="runner_log_empty">No log output yet</string>
+    <string name="runner_quick_keys">Quick keys</string>
+    <string name="runner_key_backspace">Backspace</string>
+    <string name="runner_key_up">Up</string>
+    <string name="runner_key_down">Down</string>
+    <string name="runner_key_left">Left</string>
+    <string name="runner_key_right">Right</string>
+    <string name="runner_power">Power</string>
+    <string name="runner_power_title">Power</string>
+    <string name="runner_shutdown">Shut down</string>
+    <string name="runner_restart">Restart</string>
+    <string name="runner_force_off">Force power off</string>
+    <string name="runner_shutdown_sent">Shutdown request sent to the guest</string>
+    <string name="runner_restart_sent">Restart request sent</string>
+    <string name="runner_no_power_channel">Control channel is not ready yet</string>
+    <string name="runner_start_again">Start again</string>
 
     <string name="doctor_title">VM Doctor</string>
     <string name="doctor_desc">Diagnostics run entirely on-device against the real runtime log.</string>

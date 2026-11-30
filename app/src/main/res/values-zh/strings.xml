@@ -241,6 +241,21 @@
     <string name="runner_input_tip">触控板模式：单指移动指针，轻点左键，双指轻点右键，双指上下滑动滚轮。</string>
     <string name="runner_fullscreen">全屏</string>
     <string name="runner_log_empty">暂无日志</string>
+    <string name="runner_quick_keys">快捷按键</string>
+    <string name="runner_key_backspace">退格</string>
+    <string name="runner_key_up">上方向键</string>
+    <string name="runner_key_down">下方向键</string>
+    <string name="runner_key_left">左方向键</string>
+    <string name="runner_key_right">右方向键</string>
+    <string name="runner_power">电源</string>
+    <string name="runner_power_title">电源</string>
+    <string name="runner_shutdown">正常关机</string>
+    <string name="runner_restart">重启</string>
+    <string name="runner_force_off">强制断电</string>
+    <string name="runner_shutdown_sent">已向客户机发送关机请求</string>
+    <string name="runner_restart_sent">已发送重启请求</string>
+    <string name="runner_no_power_channel">控制通道尚未就绪</string>
+    <string name="runner_start_again">重新启动</string>
 
     <string name="doctor_title">虚拟机医生</string>
     <string name="doctor_desc">以下诊断完全在本地完成，读取的是真实运行日志。</string>

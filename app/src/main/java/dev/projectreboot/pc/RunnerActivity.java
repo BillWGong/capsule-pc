@@ -98,6 +98,7 @@ public class RunnerActivity extends BaseActivity {
             return;
         }
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xFF000000));
+        getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         logFile = store.logFile(vm);
         buildUi();
         consoleTicker = new Runnable() {
@@ -144,8 +145,8 @@ public class RunnerActivity extends BaseActivity {
 
         top.addView(Ui.iconButton(this, Theme.dark(), R.drawable.ic_log,
                 getString(R.string.runner_console), this::toggleConsole));
-        top.addView(Ui.iconButton(this, Theme.dark(), R.drawable.ic_stop,
-                getString(R.string.runner_stop), this::askStop));
+        top.addView(Ui.iconButton(this, Theme.dark(), R.drawable.ic_power,
+                getString(R.string.runner_power), this::showPowerMenu));
         root.addView(top, Ui.lp(Ui.MATCH, Ui.WRAP));
 
         displayBox = new FrameLayout(this);
@@ -215,7 +216,48 @@ public class RunnerActivity extends BaseActivity {
         row.addView(inputIconChip(R.drawable.ic_tune, "", this::showInputMenu), inputLp(6));
         hsv.addView(row, new FrameLayout.LayoutParams(Ui.WRAP, Ui.WRAP));
         bar.addView(hsv, Ui.lp(Ui.MATCH, Ui.WRAP));
+
+        HorizontalScrollView keysScroll = new HorizontalScrollView(this);
+        keysScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout keys = Ui.row(this);
+        Ui.pad(keys, 10, 0, 10, 8);
+        keys.addView(keyCap(getString(R.string.runner_esc), getString(R.string.runner_esc), false,
+                () -> tapKey(0xFF1B)), inputLp(0));
+        keys.addView(keyCap(getString(R.string.runner_tab), getString(R.string.runner_tab), false,
+                () -> tapKey(0xFF09)), inputLp(6));
+        keys.addView(keyCap(getString(R.string.runner_enter), getString(R.string.runner_enter), true,
+                () -> tapKey(0xFF0D)), inputLp(6));
+        keys.addView(keyCap("\u232B", getString(R.string.runner_key_backspace), false,
+                () -> tapKey(0xFF08)), inputLp(6));
+        keys.addView(keyCap("\u2190", getString(R.string.runner_key_left), false,
+                () -> tapKey(0xFF51)), inputLp(6));
+        keys.addView(keyCap("\u2191", getString(R.string.runner_key_up), false,
+                () -> tapKey(0xFF52)), inputLp(6));
+        keys.addView(keyCap("\u2193", getString(R.string.runner_key_down), false,
+                () -> tapKey(0xFF54)), inputLp(6));
+        keys.addView(keyCap("\u2192", getString(R.string.runner_key_right), false,
+                () -> tapKey(0xFF53)), inputLp(6));
+        keys.addView(keyCap(getString(R.string.runner_ctrl_alt_del),
+                getString(R.string.runner_ctrl_alt_del), false, this::sendCtrlAltDel), inputLp(6));
+        keysScroll.addView(keys, new FrameLayout.LayoutParams(Ui.WRAP, Ui.WRAP));
+        bar.addView(keysScroll, Ui.lp(Ui.MATCH, Ui.WRAP));
         return bar;
+    }
+
+    private TextView keyCap(String label, String desc, boolean accent, Runnable action) {
+        int fg = accent ? 0xFF0A1B3D : 0xFFE3E8F0;
+        int bg = accent ? 0xFF7AA2FF : 0xFF20232A;
+        TextView t = Ui.text(this, label, 13, fg, true);
+        t.setGravity(Gravity.CENTER);
+        t.setMinWidth(Ui.dp(this, 46));
+        t.setBackground(new android.graphics.drawable.RippleDrawable(
+                android.content.res.ColorStateList.valueOf(accent ? 0x550A1B3D : 0x33FFFFFF),
+                Ui.rounded(bg, Ui.dp(this, 12), 0, 0), null));
+        Ui.pad(t, 14, 11, 14, 11);
+        t.setClickable(true);
+        t.setContentDescription(desc);
+        t.setOnClickListener(v -> action.run());
+        return t;
     }
 
     private LinearLayout.LayoutParams inputLp(int left) {
@@ -246,6 +288,10 @@ public class RunnerActivity extends BaseActivity {
     // ---- engine lifecycle -------------------------------------------------
 
     private void startEngine() {
+        stopping = false;
+        startedAt = 0;
+        displayW = 0;
+        displayH = 0;
         engine = EngineManager.probe(this);
         log("capsule: --- session start ---");
         log("capsule: machine=" + vm.name + " os=" + vm.osId + " cpu=" + vm.cpuModel
@@ -434,9 +480,45 @@ public class RunnerActivity extends BaseActivity {
             finish();
             return;
         }
-        Ui.confirm(this, Theme.dark(), getString(R.string.runner_stop),
-                getString(R.string.runner_stop_confirm), getString(R.string.runner_stop),
+        Ui.confirm(this, Theme.dark(), getString(R.string.runner_force_off),
+                getString(R.string.runner_stop_confirm), getString(R.string.runner_force_off),
                 () -> stopEngine(true));
+    }
+
+    private void showPowerMenu() {
+        if (process == null || !process.isAlive()) {
+            finish();
+            return;
+        }
+        Ui.sheet(this, theme, getString(R.string.runner_power_title))
+                .addAction(getString(R.string.runner_shutdown), R.drawable.ic_power, false,
+                        this::requestShutdown)
+                .addAction(getString(R.string.runner_restart), R.drawable.ic_refresh, false,
+                        this::requestRestart)
+                .addAction(getString(R.string.runner_force_off), R.drawable.ic_stop, true,
+                        this::askStop)
+                .addAction(getString(R.string.runner_console), R.drawable.ic_log, false,
+                        this::toggleConsole);
+    }
+
+    private void requestShutdown() {
+        if (qmp == null) {
+            Ui.toast(this, getString(R.string.runner_no_power_channel));
+            return;
+        }
+        String reply = qmp.execute("system_powerdown");
+        log("capsule: QMP system_powerdown -> " + (reply == null ? "no reply" : reply));
+        Ui.toast(this, getString(R.string.runner_shutdown_sent));
+    }
+
+    private void requestRestart() {
+        if (qmp == null) {
+            Ui.toast(this, getString(R.string.runner_no_power_channel));
+            return;
+        }
+        String reply = qmp.execute("system_reset");
+        log("capsule: QMP system_reset -> " + (reply == null ? "no reply" : reply));
+        Ui.toast(this, getString(R.string.runner_restart_sent));
     }
 
     private void stopEngine(boolean finishAfter) {
@@ -583,9 +665,15 @@ public class RunnerActivity extends BaseActivity {
         card.addView(row);
         TextView doctor = Ui.textButton(this, theme, getString(R.string.runner_doctor), false,
                 this::showDoctor);
+        LinearLayout actions = Ui.row(this);
+        LinearLayout.LayoutParams alp = Ui.lp(Ui.MATCH, Ui.WRAP);
+        alp.topMargin = Ui.dp(this, 10);
+        card.addView(actions, alp);
+        actions.addView(Ui.button(this, theme, getString(R.string.runner_start_again), true,
+                this::retryEngine), Ui.lp(0, Ui.WRAP, 1));
         LinearLayout.LayoutParams dlp = Ui.lp(Ui.WRAP, Ui.WRAP);
-        dlp.topMargin = Ui.dp(this, 8);
-        card.addView(doctor, dlp);
+        dlp.leftMargin = Ui.dp(this, 8);
+        actions.addView(doctor, dlp);
         overlay.addView(card);
     }
 
