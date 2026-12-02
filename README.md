@@ -1,4 +1,4 @@
-# Capsule PC
+# Capsule PC.
 
 **Your PC. In your pocket.**
 
